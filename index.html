@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vW Digital POS - Kafe & Minuman</title>
+  <title>vW Digital POS - Smart Store & Checkout</title>
   <style>
     :root {
-      --bg: #f4f1ea;
+      --bg: #f3f2ef;
       --card: #ffffff;
-      --ink: #1e1b18;
-      --muted: #6e655f;
-      --accent: #3b2618;
-      --accent-soft: #efe6dc;
-      --green: #166534;
+      --ink: #18181b;
+      --muted: #64646d;
+      --accent: #18181b;
+      --accent-soft: #eae8e3;
+      --green: #15803d;
       --green-bg: #dcfce7;
-      --red: #991b1b;
+      --red: #b91c1c;
       --red-bg: #fee2e2;
-      --amber: #92400e;
-      --amber-bg: #fef3c7;
-      --border: #e5ddd2;
+      --amber: #a16207;
+      --amber-bg: #fef9c3;
+      --border: #e2e0d8;
     }
 
     * {
@@ -43,27 +43,28 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
 
     .shop-title {
       font-weight: 700;
       font-size: 16px;
       line-height: 1.2;
+      letter-spacing: 0.2px;
     }
 
     .shop-sub {
       font-size: 12px;
-      opacity: 0.85;
+      opacity: 0.8;
       margin-top: 2px;
     }
 
     .badge-shift {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .container {
@@ -86,7 +87,7 @@
     .banner-warn {
       background: var(--amber-bg);
       color: var(--amber);
-      border: 1px solid #fcd34d;
+      border: 1px solid #fde047;
     }
 
     .banner-danger {
@@ -106,6 +107,7 @@
     h3 {
       margin: 0 0 10px;
       font-size: 15px;
+      letter-spacing: 0.1px;
     }
 
     .grid-menu {
@@ -135,7 +137,7 @@
 
     .menu-btn:hover {
       border-color: var(--accent);
-      background: #fcfaf7;
+      background: #fafafa;
     }
 
     .menu-thumb {
@@ -361,20 +363,80 @@
       height: 100%;
       object-fit: cover;
     }
+
+    .file-upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      cursor: pointer;
+      flex: 1;
+      min-width: 130px;
+      text-align: center;
+    }
+
+    #licenseLockOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.94);
+      color: #fff;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .lock-box {
+      background: #ffffff;
+      color: #18181b;
+      max-width: 420px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .lock-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: #15803d;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
+  <div id="licenseLockOverlay">
+    <div class="lock-box">
+      <h3 id="lockTitle" style="margin:0 0 8px;">Akses Terkunci</h3>
+      <p id="lockDesc" style="margin:0; font-size:14px; color:#64646d; line-height:1.5;"></p>
+      <a id="lockWaBtn" href="#" target="_blank" rel="noopener" class="lock-btn">Hubungi Admin via WhatsApp</a>
+    </div>
+  </div>
+
   <header>
     <div>
-      <div class="shop-title" id="headerShopName">vW Digital Pos</div>
-      <div class="shop-sub" id="headerShopSub">Digital Pos Kopi & Minuman</div>
+      <div class="shop-title" id="headerShopName">nama owner</div>
+      <div class="shop-sub" id="headerShopSub">Brand Tokoh</div>
     </div>
     <div class="badge-shift" id="omzetHeader">Rp 0</div>
   </header>
 
   <div class="container">
     <div class="banner banner-danger hidden" id="dueAlertBanner">
-      <span id="dueAlertText">Ada masa tenggang vW Digital Pos!</span>
+      <span id="dueAlertText">Ada jadwal aktif yang perlu dicek!</span>
       <button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="switchTab('tempo')">Cek</button>
     </div>
 
@@ -386,26 +448,26 @@
     <!-- TAB 1: KASIR -->
     <section id="tab-kasir">
       <div class="card">
-        <h3>Pilih Menu</h3>
+        <h3>Katalog Item</h3>
         <div class="grid-menu" id="menuGrid"></div>
       </div>
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h3 style="margin:0;">Pesanan Aktif</h3>
-          <button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="clearCart()">Kosongkan</button>
+          <h3 style="margin:0;">Keranjang Order</h3>
+          <button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="clearCart()">Clear</button>
         </div>
         <div id="cartList"></div>
 
         <div class="summary-line summary-total">
-          <span>Total Bayar</span>
+          <span>Grand Total</span>
           <span id="totalText">Rp 0</span>
         </div>
 
         <div class="row-form">
-          <input type="number" id="cashInput" placeholder="Uang diterima (Rp)" inputmode="numeric" oninput="renderChange()" />
+          <input type="number" id="cashInput" placeholder="Nominal bayar (Rp)" inputmode="numeric" oninput="renderChange()" />
           <select id="paymentMethod">
-            <option value="Tunai">Tunai</option>
+            <option value="Tunai">Cash / Tunai</option>
             <option value="QRIS / Transfer">QRIS / Transfer</option>
           </select>
         </div>
@@ -431,28 +493,29 @@
     <!-- TAB 2: MENU & FOTO PRODUK -->
     <section id="tab-menu" class="hidden">
       <div class="card">
-        <h3 id="menuFormTitle">Tambah Menu Baru</h3>
+        <h3 id="menuFormTitle">MENU, TAMBAHAN MENU BARU</h3>
         <input type="hidden" id="editMenuId" value="" />
         <div class="row-form">
-          <input type="text" id="newMenuName" placeholder="Nama menu (cth: Es Kopi Susu)" />
-          <input type="number" id="newMenuPrice" placeholder="Harga (cth: 12000)" inputmode="numeric" />
+          <input type="text" id="newMenuName" placeholder="Nama item / produk" />
+          <input type="number" id="newMenuPrice" placeholder="Harga (cth: 15000)" inputmode="numeric" />
         </div>
         <div class="row-form">
-          <input type="file" id="newMenuPhotoFile" accept="image/*" onchange="handlePhotoUpload(event)" />
-          <input type="text" id="newMenuPhotoUrl" placeholder="Atau tempel link foto (opsional)" />
+          <label class="file-upload-label" for="newMenuPhotoFile" id="uploadPhotoLabel">upload foto menu</label>
+          <input type="file" id="newMenuPhotoFile" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+          <input type="text" id="newMenuPhotoUrl" placeholder="Atau tempel URL foto (opsional)" oninput="handlePhotoUrlInput()" />
         </div>
-        <div id="photoPreviewWrap" class="hidden" style="margin-top:8px; display:flex; align-items:center; gap:10px;">
+        <div id="photoPreviewWrap" class="hidden" style="margin-top:8px; align-items:center; gap:10px;">
           <img id="photoPreviewImg" src="" alt="Preview" style="width:54px; height:54px; border-radius:8px; object-fit:cover; border:1px solid var(--border);" />
           <button class="btn btn-soft" style="padding:6px 10px; font-size:12px;" onclick="clearPhotoInput()">Hapus Foto</button>
         </div>
         <div class="row-form">
-          <button class="btn btn-primary" onclick="saveMenu()">Simpan Menu</button>
-          <button class="btn btn-soft hidden" id="cancelEditMenuBtn" onclick="resetMenuForm()">Batal Edit</button>
+          <button class="btn btn-primary" onclick="saveMenu()">Simpan Item</button>
+          <button class="btn btn-soft hidden" id="cancelEditMenuBtn" onclick="resetMenuForm()">Batal</button>
         </div>
       </div>
 
       <div class="card">
-        <h3>Daftar Menu (Bisa Edit & Foto)</h3>
+        <h3>List Item Toko</h3>
         <div id="manageMenuList"></div>
       </div>
     </section>
@@ -460,9 +523,9 @@
     <!-- TAB 3: ABSENSI KARYAWAN -->
     <section id="tab-absensi" class="hidden">
       <div class="card">
-        <h3>Absensi & Shift Karyawan</h3>
+        <h3>Absensi & Shift Crew</h3>
         <div class="row-form">
-          <input type="text" id="staffNameInput" placeholder="Nama karyawan / kasir" />
+          <input type="text" id="staffNameInput" placeholder="Nama crew / kasir" />
           <select id="staffShiftSelect">
             <option value="Shift Pagi">Shift Pagi</option>
             <option value="Shift Siang">Shift Siang</option>
@@ -470,51 +533,51 @@
           </select>
         </div>
         <div class="row-form">
-          <button class="btn btn-green" style="flex:1;" onclick="clockIn()">Masuk (Mulai Shift)</button>
-          <button class="btn btn-soft" style="flex:1;" onclick="clockOutLatest()">Absen Pulang</button>
+          <button class="btn btn-green" style="flex:1;" onclick="clockIn()">Clock In</button>
+          <button class="btn btn-soft" style="flex:1;" onclick="clockOutLatest()">Clock Out</button>
         </div>
       </div>
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h3 style="margin:0;">Log Absensi Hari Ini</h3>
+          <h3 style="margin:0;">Log Shift Hari Ini</h3>
           <button class="btn btn-danger" style="padding:5px 9px; font-size:11px;" onclick="clearAttendance()">Reset</button>
         </div>
         <div id="attendanceList"></div>
       </div>
     </section>
 
-    <!-- TAB 4: JATUH TEMPO -->
+    <!-- TAB 4: MASA TENGGANG / JATUH TEMPO -->
     <section id="tab-tempo" class="hidden">
       <div class="card">
-        <h3>Tambah Pengingat Jatuh Tempo</h3>
+        <h3>Masa tenggang vW Digital Pos</h3>
         <div class="row-form">
-          <input type="text" id="dueTitle" placeholder="Judul (cth: Bayar Sewa Booth / Supplier Susu)" />
-          <input type="number" id="dueAmount" placeholder="Nominal (Rp)" inputmode="numeric" />
+          <input type="text" id="dueTitle" placeholder="Perpanjang Sekarang" />
+          <input type="number" id="dueAmount" placeholder="Kontak caffe" inputmode="numeric" />
         </div>
         <div class="row-form">
           <input type="date" id="dueDate" />
-          <input type="text" id="dueNote" placeholder="Catatan / Nama Supplier" />
+          <input type="text" id="dueNote" placeholder="Nama caffe" />
           <button class="btn btn-primary" onclick="addDueItem()">Simpan</button>
         </div>
       </div>
 
       <div class="card">
-        <h3>Daftar Jatuh Tempo</h3>
+        <h3>Berlaku Sampai</h3>
         <div id="dueList"></div>
       </div>
     </section>
 
-    <!-- TAB 5: REKAP SHIFT, WA BOS & PENGATURAN KAFE -->
+    <!-- TAB 5: REKAP SHIFT & PENGATURAN WHITE-LABEL -->
     <section id="tab-rekap" class="hidden">
       <div class="card">
-        <h3>Riwayat Shift/transaksi & Kirim WhatsApp Owner</h3>
+        <h3>Summary Shift & Kirim WhatsApp Owner</h3>
         <div class="summary-line">
-          <span>Kasir / Shift Aktif</span>
+          <span>Crew / Shift Aktif</span>
           <strong id="recapShiftStaff">-</strong>
         </div>
         <div class="summary-line">
-          <span>Jumlah Transaksi</span>
+          <span>Total Order</span>
           <strong id="sumCount">0</strong>
         </div>
         <div class="summary-line">
@@ -526,37 +589,37 @@
           <strong id="sumNonCash">Rp 0</strong>
         </div>
         <div class="summary-line summary-total">
-          <span>Total Pendapatan</span>
+          <span>Gross Omzet</span>
           <span id="sumOmzet">Rp 0</span>
         </div>
 
         <div class="row-form" style="margin-top:12px;">
-          <button class="btn btn-green" style="width:100%; padding:12px;" onclick="sendRecapToWhatsApp()">Kirim Rekap Shift ke WhatsApp Owner</button>
+          <button class="btn btn-green" style="width:100%; padding:12px;" onclick="sendRecapToWhatsApp()">Laporan Shift</button>
         </div>
         <div class="row-form">
-          <button class="btn btn-soft" style="flex:1;" onclick="copyRecapText()">Salin Teks Rekap</button>
-          <button class="btn btn-danger" style="flex:1;" onclick="resetHistory()">Tutup & Reset Shift</button>
+          <button class="btn btn-soft" style="flex:1;" onclick="copyRecapText()">Copy Rekap</button>
+          <button class="btn btn-danger" style="flex:1;" onclick="resetHistory()">Close Shift</button>
         </div>
       </div>
 
       <div class="card">
-        <h3>Pengaturan Kafe (White-Label / Bisa Diedit)</h3>
-        <p class="muted" style="margin-top:0;">Ubah identitas kafe, nomor WhatsApp owner, dan PIN vW jika dijual atau dipakai kafe lain.</p>
+        <h3>pengaturan white-label/bisa Diedit</h3>
+        <p class="muted" style="margin-top:0;">Atur identitas toko, kontak WhatsApp owner, dan PIN keamanan sistem.</p>
         <div class="row-form">
-          <input type="text" id="cfgShopName" placeholder="Nama Kafe / Brand" />
-          <input type="text" id="cfgShopSub" placeholder="Tagline / Cabang" />
+          <input type="text" id="cfgShopName" placeholder="nama owner" />
+          <input type="text" id="cfgShopSub" placeholder="Brand Tokoh" />
         </div>
         <div class="row-form">
-          <input type="tel" id="cfgBossWa" placeholder="No. WA Bos (cth: 6281234567890)" />
-          <input type="password" id="cfgAdminPin" placeholder="PIN Reset Data (opsional)" inputmode="numeric" />
+          <input type="tel" id="cfgBossWa" placeholder="Kontak Owner" />
+          <input type="password" id="cfgAdminPin" placeholder="PIN Akses (opsional)" inputmode="numeric" />
         </div>
         <div class="row-form">
-          <button class="btn btn-primary" style="width:100%;" onclick="saveShopConfig()">Simpan Pengaturan Kafe</button>
+          <button class="btn btn-primary" style="width:100%;" onclick="saveShopConfig()">Next/Selanjutnya</button>
         </div>
       </div>
 
       <div class="card">
-        <h3>Riwayat Transaksi Shift Ini</h3>
+        <h3>Riwayat transaksi dan shift</h3>
         <div id="historyList"></div>
       </div>
     </section>
@@ -571,26 +634,33 @@
   </nav>
 
   <script>
+    const REMOTE_LICENSE_CONFIG = {
+      clientId: "klien-01",
+      licenseUrl: "https://raw.githubusercontent.com/akmalgalaxys24-lang/vW-digitalkasir-/main/licenses.json",
+      cacheKey: "vw_kasir_remote_license_v2",
+      defaultWa: "6281244207788"
+    };
+
     const STORAGE_KEYS = {
-      config: "vw_kasir_config_v2",
-      menus: "vw_kasir_menus_v2",
-      transactions: "vw_kasir_trx_v2",
-      attendance: "vw_kasir_att_v2",
-      dues: "vw_kasir_dues_v2"
+      config: "vw_kasir_config_v3",
+      menus: "vw_kasir_menus_v3",
+      transactions: "vw_kasir_trx_v3",
+      attendance: "vw_kasir_att_v3",
+      dues: "vw_kasir_dues_v3"
     };
 
     const defaultConfig = {
-      shopName: "VW Kasir",
-      shopSub: "Kasir Kopi & Minuman Digital",
+      shopName: "nama owner",
+      shopSub: "Brand Tokoh",
       bossWa: "",
       adminPin: ""
     };
 
     const defaultMenus = [
-      { id: 1, name: "Kopi Susu Gula Aren", price: 12000, photo: "" },
-      { id: 2, name: "Iced Matcha Latte", price: 15000, photo: "" },
-      { id: 3, name: "Americano / Kopi Hitam", price: 10000, photo: "" },
-      { id: 4, name: "Coklat Susu Dingin", price: 13000, photo: "" }
+      { id: 1, name: "Signature Pack A", price: 15000, photo: "" },
+      { id: 2, name: "Signature Pack B", price: 18000, photo: "" },
+      { id: 3, name: "Daily Bundle", price: 12000, photo: "" },
+      { id: 4, name: "Special Edition", price: 20000, photo: "" }
     ];
 
     let config = loadData(STORAGE_KEYS.config, defaultConfig);
@@ -613,8 +683,8 @@
     function saveData(key, value) {
       try {
         localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        alert("Penyimpanan browser penuh. Gunakan foto ukuran lebih kecil atau link gambar.");
+      } catch {
+        alert("Storage penuh. Gunakan gambar lebih ringan atau link URL.");
       }
     }
 
@@ -632,9 +702,9 @@
 
     function checkAdminPin() {
       if (!config.adminPin) return true;
-      const input = prompt("Masukkan PIN Admin untuk tindakan ini:");
+      const input = prompt("Masukkan PIN Admin:");
       if (input !== config.adminPin) {
-        alert("PIN salah!");
+        alert("PIN tidak sesuai.");
         return false;
       }
       return true;
@@ -649,9 +719,11 @@
     }
 
     function renderConfig() {
-      document.getElementById("headerShopName").textContent = config.shopName || "VW Kasir";
-      document.getElementById("headerShopSub").textContent = config.shopSub || "Kasir Kopi & Minuman Digital";
-      document.title = (config.shopName || "VW Kasir") + " - POS Digital";
+      const ownerLabel = config.shopName || "nama owner";
+      const brandLabel = config.shopSub || "Brand Tokoh";
+      document.getElementById("headerShopName").textContent = ownerLabel;
+      document.getElementById("headerShopSub").textContent = brandLabel;
+      document.title = brandLabel + " - vW Digital POS";
 
       document.getElementById("cfgShopName").value = config.shopName || "";
       document.getElementById("cfgShopSub").value = config.shopSub || "";
@@ -661,36 +733,14 @@
 
     function saveShopConfig() {
       config = {
-        shopName: document.getElementById("cfgShopName").value.trim() || "VW Kasir",
-        shopSub: document.getElementById("cfgShopSub").value.trim() || "Kasir Kopi & Minuman Digital",
+        shopName: document.getElementById("cfgShopName").value.trim() || "nama owner",
+        shopSub: document.getElementById("cfgShopSub").value.trim() || "Brand Tokoh",
         bossWa: document.getElementById("cfgBossWa").value.replace(/[^0-9]/g, ""),
         adminPin: document.getElementById("cfgAdminPin").value.trim()
       };
       saveData(STORAGE_KEYS.config, config);
       renderConfig();
-      alert("Pengaturan kafe berhasil disimpan!");
-    }
-
-    function handlePhotoUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          const canvas = document.createElement("canvas");
-          const maxW = 320;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          uploadedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
-          showPhotoPreview(uploadedPhotoDataUrl);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+      alert("Pengaturan white-label tersimpan.");
     }
 
     function showPhotoPreview(src) {
@@ -699,9 +749,45 @@
       if (src) {
         img.src = src;
         wrap.classList.remove("hidden");
+        wrap.style.display = "flex";
       } else {
         img.src = "";
         wrap.classList.add("hidden");
+        wrap.style.display = "none";
+      }
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      document.getElementById("uploadPhotoLabel").textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxW = 320;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          document.getElementById("newMenuPhotoUrl").value = "";
+          showPhotoPreview(uploadedPhotoDataUrl);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePhotoUrlInput() {
+      const urlVal = document.getElementById("newMenuPhotoUrl").value.trim();
+      if (urlVal) {
+        uploadedPhotoDataUrl = "";
+        showPhotoPreview(urlVal);
+      } else if (!uploadedPhotoDataUrl) {
+        showPhotoPreview("");
       }
     }
 
@@ -709,539 +795,13 @@
       uploadedPhotoDataUrl = "";
       document.getElementById("newMenuPhotoFile").value = "";
       document.getElementById("newMenuPhotoUrl").value = "";
+      document.getElementById("uploadPhotoLabel").textContent = "upload foto menu";
       showPhotoPreview("");
     }
 
-    function saveMenu() {
-      const editId = document.getElementById("editMenuId").value;
-      const name = document.getElementById("newMenuName").value.trim();
-      const price = Number(document.getElementById("newMenuPrice").value);
-      const urlInput = document.getElementById("newMenuPhotoUrl").value.trim();
-      const photo = uploadedPhotoDataUrl || urlInput;
-
-      if (!name || !price || price <= 0) {
-        alert("Isi nama menu dan harga yang valid.");
-        return;
-      }
-
-      if (editId) {
-        const idx = menus.findIndex((m) => String(m.id) === String(editId));
-        if (idx !== -1) {
-          menus[idx] = { ...menus[idx], name, price, photo };
-        }
-      } else {
-        menus.push({ id: Date.now(), name, price, photo });
-      }
-
-      saveData(STORAGE_KEYS.menus, menus);
-      resetMenuForm();
-      renderMenus();
-    }
-
-    function editMenu(id) {
-      const item = menus.find((m) => m.id === id);
-      if (!item) return;
-      document.getElementById("menuFormTitle").textContent = "Edit Menu";
-      document.getElementById("editMenuId").value = item.id;
-      document.getElementById("newMenuName").value = item.name;
-      document.getElementById("newMenuPrice").value = item.price;
-      uploadedPhotoDataUrl = item.photo && item.photo.startsWith("data:") ? item.photo : "";
-      document.getElementById("newMenuPhotoUrl").value = item.photo && !item.photo.startsWith("data:") ? item.photo : "";
-      showPhotoPreview(item.photo || "");
-      document.getElementById("cancelEditMenuBtn").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
     function resetMenuForm() {
-      document.getElementById("menuFormTitle").textContent = "Tambah Menu Baru";
       document.getElementById("editMenuId").value = "";
+      document.getElementById("menuFormTitle").textContent = "MENU, TAMBAHAN MENU BARU";
       document.getElementById("newMenuName").value = "";
       document.getElementById("newMenuPrice").value = "";
-      clearPhotoInput();
-      document.getElementById("cancelEditMenuBtn").classList.add("hidden");
-    }
-
-    function deleteMenu(id) {
-      if (!confirm("Hapus menu ini?")) return;
-      menus = menus.filter((m) => m.id !== id);
-      saveData(STORAGE_KEYS.menus, menus);
-      renderMenus();
-    }
-
-    function renderMenus() {
-      const grid = document.getElementById("menuGrid");
-      const manage = document.getElementById("manageMenuList");
-
-      if (!menus.length) {
-        grid.innerHTML = '<div class="empty" style="grid-column:1/-1;">Belum ada menu. Tambahkan di tab Menu.</div>';
-        manage.innerHTML = '<div class="empty">Belum ada menu.</div>';
-        return;
-      }
-
-      grid.innerHTML = menus
-        .map((m) => {
-          const initials = escapeHtml(m.name.slice(0, 2).toUpperCase());
-          const thumbHtml = m.photo
-            ? `<div class="menu-thumb"><img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name)}" /></div>`
-            : `<div class="menu-thumb">${initials}</div>`;
-          return `
-            <button class="menu-btn" onclick="addToCart(${m.id})">
-              ${thumbHtml}
-              <div>
-                <div class="menu-name">${escapeHtml(m.name)}</div>
-                <div class="menu-price">${formatRupiah(m.price)}</div>
-              </div>
-            </button>
-          `;
-        })
-        .join("");
-
-      manage.innerHTML = menus
-        .map((m) => {
-          const initials = escapeHtml(m.name.slice(0, 2).toUpperCase());
-          const miniHtml = m.photo
-            ? `<div class="mini-thumb"><img src="${escapeHtml(m.photo)}" alt="" /></div>`
-            : `<div class="mini-thumb">${initials}</div>`;
-          return `
-            <div class="list-item">
-              <div style="display:flex; align-items:center; gap:10px;">
-                ${miniHtml}
-                <div>
-                  <div style="font-weight:600;">${escapeHtml(m.name)}</div>
-                  <div class="muted">${formatRupiah(m.price)}</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:6px;">
-                <button class="btn btn-soft" style="padding:6px 10px; font-size:12px;" onclick="editMenu(${m.id})">Edit</button>
-                <button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="deleteMenu(${m.id})">Hapus</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function addToCart(menuId) {
-      const item = menus.find((m) => m.id === menuId);
-      if (!item) return;
-      const existing = cart.find((c) => c.id === menuId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
-      }
-      renderCart();
-    }
-
-    function changeQty(menuId, delta) {
-      const idx = cart.findIndex((c) => c.id === menuId);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      renderCart();
-    }
-
-    function clearCart() {
-      cart = [];
-      document.getElementById("cashInput").value = "";
-      renderCart();
-    }
-
-    function getCartTotal() {
-      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    }
-
-    function setExactCash() {
-      document.getElementById("cashInput").value = getCartTotal() || "";
-      renderChange();
-    }
-
-    function addCash(amount) {
-      const el = document.getElementById("cashInput");
-      el.value = Number(el.value || 0) + amount;
-      renderChange();
-    }
-
-    function renderCart() {
-      const list = document.getElementById("cartList");
-      const total = getCartTotal();
-      document.getElementById("totalText").textContent = formatRupiah(total);
-
-      if (!cart.length) {
-        list.innerHTML = '<div class="empty">Belum ada item dipilih.</div>';
-        renderChange();
-        return;
-      }
-
-      list.innerHTML = cart
-        .map(
-          (item) => `
-          <div class="list-item">
-            <div>
-              <div style="font-weight:600;">${escapeHtml(item.name)}</div>
-              <div class="muted">${formatRupiah(item.price)} x ${item.qty} = ${formatRupiah(item.price * item.qty)}</div>
-            </div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-              <strong style="min-width:18px; text-align:center;">${item.qty}</strong>
-              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-
-      renderChange();
-    }
-
-    function renderChange() {
-      const total = getCartTotal();
-      const cash = Number(document.getElementById("cashInput").value || 0);
-      const box = document.getElementById("changeBox");
-      const text = document.getElementById("changeText");
-
-      if (cash === 0 && total === 0) {
-        box.classList.remove("kurang");
-        text.textContent = formatRupiah(0);
-        return;
-      }
-
-      const diff = cash - total;
-      if (diff < 0) {
-        box.classList.add("kurang");
-        text.textContent = "Kurang " + formatRupiah(Math.abs(diff));
-      } else {
-        box.classList.remove("kurang");
-        text.textContent = formatRupiah(diff);
-      }
-    }
-
-    function checkout() {
-      const total = getCartTotal();
-      if (!cart.length || total <= 0) {
-        alert("Pilih minimal 1 menu terlebih dahulu.");
-        return;
-      }
-
-      const method = document.getElementById("paymentMethod").value;
-      let cash = Number(document.getElementById("cashInput").value || 0);
-      if (method === "QRIS / Transfer" && cash === 0) cash = total;
-      if (cash < total) {
-        alert("Uang diterima masih kurang dari total bayar.");
-        return;
-      }
-
-      const activeStaff = attendance.find((a) => !a.outTime);
-      const trx = {
-        id: Date.now(),
-        time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }),
-        date: new Date().toLocaleDateString("id-ID"),
-        staff: activeStaff ? `${activeStaff.name} (${activeStaff.shift})` : "Kasir Umum",
-        items: cart.map((i) => ({ name: i.name, qty: i.qty, price: i.price })),
-        total,
-        cash,
-        change: cash - total,
-        method
-      };
-
-      transactions.unshift(trx);
-      saveData(STORAGE_KEYS.transactions, transactions);
-      clearCart();
-      renderSummary();
-      renderHistory();
-      alert("Transaksi tersimpan! Kembalian: " + formatRupiah(trx.change));
-    }
-
-    function clockIn() {
-      const name = document.getElementById("staffNameInput").value.trim();
-      const shift = document.getElementById("staffShiftSelect").value;
-      if (!name) {
-        alert("Masukkan nama karyawan terlebih dahulu.");
-        return;
-      }
-      const now = new Date();
-      attendance.unshift({
-        id: Date.now(),
-        name,
-        shift,
-        date: now.toLocaleDateString("id-ID"),
-        inTime: now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }),
-        outTime: ""
-      });
-      saveData(STORAGE_KEYS.attendance, attendance);
-      document.getElementById("staffNameInput").value = "";
-      renderAttendance();
-      renderSummary();
-    }
-
-    function clockOut(id) {
-      const idx = attendance.findIndex((a) => a.id === id);
-      if (idx === -1) return;
-      attendance[idx].outTime = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-      saveData(STORAGE_KEYS.attendance, attendance);
-      renderAttendance();
-      renderSummary();
-    }
-
-    function clockOutLatest() {
-      const active = attendance.find((a) => !a.outTime);
-      if (!active) {
-        alert("Tidak ada karyawan yang sedang aktif shift.");
-        return;
-      }
-      clockOut(active.id);
-    }
-
-    function clearAttendance() {
-      if (!attendance.length) return;
-      if (!checkAdminPin()) return;
-      if (!confirm("Hapus semua log absensi?")) return;
-      attendance = [];
-      saveData(STORAGE_KEYS.attendance, attendance);
-      renderAttendance();
-      renderSummary();
-    }
-
-    function renderAttendance() {
-      const el = document.getElementById("attendanceList");
-      if (!attendance.length) {
-        el.innerHTML = '<div class="empty">Belum ada absensi hari ini.</div>';
-        return;
-      }
-      el.innerHTML = attendance
-        .map((a) => {
-          const statusBadge = a.outTime
-            ? `<span class="pill pill-amber">Pulang ${a.outTime}</span>`
-            : `<span class="pill pill-green">Aktif</span>`;
-          const actionBtn = a.outTime
-            ? ""
-            : `<button class="btn btn-soft" style="padding:5px 9px; font-size:12px;" onclick="clockOut(${a.id})">Pulang</button>`;
-          return `
-            <div class="list-item">
-              <div>
-                <div style="font-weight:600;">${escapeHtml(a.name)} · <span class="muted">${escapeHtml(a.shift)}</span></div>
-                <div class="muted">${a.date} · Masuk: ${a.inTime} ${statusBadge}</div>
-              </div>
-              ${actionBtn}
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function addDueItem() {
-      const title = document.getElementById("dueTitle").value.trim();
-      const amount = Number(document.getElementById("dueAmount").value || 0);
-      const dueDate = document.getElementById("dueDate").value;
-      const note = document.getElementById("dueNote").value.trim();
-
-      if (!title || !dueDate) {
-        alert("Isi judul tagihan dan tanggal jatuh tempo.");
-        return;
-      }
-
-      dues.push({
-        id: Date.now(),
-        title,
-        amount,
-        dueDate,
-        note,
-        paid: false
-      });
-      dues.sort((a, b) => a.dueDate.localeCompare(b.dueDate));
-      saveData(STORAGE_KEYS.dues, dues);
-      document.getElementById("dueTitle").value = "";
-      document.getElementById("dueAmount").value = "";
-      document.getElementById("dueNote").value = "";
-      renderDues();
-    }
-
-    function toggleDuePaid(id) {
-      const idx = dues.findIndex((d) => d.id === id);
-      if (idx === -1) return;
-      dues[idx].paid = !dues[idx].paid;
-      saveData(STORAGE_KEYS.dues, dues);
-      renderDues();
-    }
-
-    function deleteDue(id) {
-      if (!confirm("Hapus catatan jatuh tempo ini?")) return;
-      dues = dues.filter((d) => d.id !== id);
-      saveData(STORAGE_KEYS.dues, dues);
-      renderDues();
-    }
-
-    function renderDues() {
-      const el = document.getElementById("dueList");
-      const banner = document.getElementById("dueAlertBanner");
-      const alertText = document.getElementById("dueAlertText");
-      const todayStr = new Date().toISOString().slice(0, 10);
-
-      const urgent = dues.filter((d) => !d.paid && d.dueDate <= todayStr);
-      if (urgent.length) {
-        banner.classList.remove("hidden");
-        alertText.textContent = `${urgent.length} tagihan jatuh tempo hari ini / lewat tempo!`;
-      } else {
-        banner.classList.add("hidden");
-      }
-
-      if (!dues.length) {
-        el.innerHTML = '<div class="empty">Belum ada catatan jatuh tempo.</div>';
-        return;
-      }
-
-      el.innerHTML = dues
-        .map((d) => {
-          let pill = '<span class="pill pill-amber">Belum Lunas</span>';
-          if (d.paid) pill = '<span class="pill pill-green">Lunas</span>';
-          else if (d.dueDate < todayStr) pill = '<span class="pill pill-red">Lewat Tempo</span>';
-          else if (d.dueDate === todayStr) pill = '<span class="pill pill-red">Hari Ini</span>';
-
-          return `
-            <div class="list-item">
-              <div>
-                <div style="font-weight:600; ${d.paid ? "text-decoration:line-through; opacity:0.65;" : ""}">${escapeHtml(d.title)} ${pill}</div>
-                <div class="muted">Tempo: ${d.dueDate} · ${formatRupiah(d.amount)} ${d.note ? "· " + escapeHtml(d.note) : ""}</div>
-              </div>
-              <div style="display:flex; gap:6px;">
-                <button class="btn btn-soft" style="padding:5px 9px; font-size:12px;" onclick="toggleDuePaid(${d.id})">${d.paid ? "Batal" : "Lunas"}</button>
-                <button class="btn btn-danger" style="padding:5px 9px; font-size:12px;" onclick="deleteDue(${d.id})">Hapus</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function buildRecapMessage() {
-      const today = new Date().toLocaleDateString("id-ID", { dateStyle: "full" });
-      const totalOmzet = transactions.reduce((s, t) => s + t.total, 0);
-      const totalCash = transactions.filter((t) => t.method === "Tunai").reduce((s, t) => s + t.total, 0);
-      const totalNonCash = transactions.filter((t) => t.method !== "Tunai").reduce((s, t) => s + t.total, 0);
-
-      const attLines = attendance.length
-        ? attendance.map((a) => `- ${a.name} (${a.shift}): ${a.inTime} - ${a.outTime || "Aktif"}`).join("\n")
-        : "- Belum ada absensi";
-
-      const itemTotals = {};
-      transactions.forEach((t) => {
-        t.items.forEach((i) => {
-          itemTotals[i.name] = (itemTotals[i.name] || 0) + i.qty;
-        });
-      });
-      const menuLines = Object.keys(itemTotals).length
-        ? Object.entries(itemTotals)
-            .map(([name, qty]) => `- ${name}: ${qty}x`)
-            .join("\n")
-        : "- Belum ada penjualan";
-
-      const unpaidDues = dues.filter((d) => !d.paid);
-      const dueLines = unpaidDues.length
-        ? unpaidDues.map((d) => `- ${d.title} (${d.dueDate}): ${formatRupiah(d.amount)}`).join("\n")
-        : "- Tidak ada tagihan tertunda";
-
-      return [
-        `*REKAP SHIFT - ${config.shopName.toUpperCase()}*`,
-        `Tanggal: ${today}`,
-        ``,
-        `*RINGKASAN PENJUALAN*`,
-        `Total Transaksi: ${transactions.length} trx`,
-        `Tunai: ${formatRupiah(totalCash)}`,
-        `QRIS / Transfer: ${formatRupiah(totalNonCash)}`,
-        `*Total Omzet: ${formatRupiah(totalOmzet)}*`,
-        ``,
-        `*ITEM TERJUAL*`,
-        menuLines,
-        ``,
-        `*ABSENSI KARYAWAN*`,
-        attLines,
-        ``,
-        `*CATATAN JATUH TEMPO*`,
-        dueLines
-      ].join("\n");
-    }
-
-    function sendRecapToWhatsApp() {
-      const text = encodeURIComponent(buildRecapMessage());
-      const phone = (config.bossWa || "").replace(/[^0-9]/g, "");
-      const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
-      window.open(url, "_blank");
-    }
-
-    function copyRecapText() {
-      const msg = buildRecapMessage();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(msg).then(() => alert("Teks rekap berhasil disalin!"));
-      } else {
-        prompt("Salin teks rekap di bawah:", msg);
-      }
-    }
-
-    function renderSummary() {
-      const omzet = transactions.reduce((sum, t) => sum + t.total, 0);
-      const cash = transactions.filter((t) => t.method === "Tunai").reduce((sum, t) => sum + t.total, 0);
-      const nonCash = transactions.filter((t) => t.method !== "Tunai").reduce((sum, t) => sum + t.total, 0);
-      const activeStaff = attendance.find((a) => !a.outTime);
-
-      document.getElementById("omzetHeader").textContent = formatRupiah(omzet);
-      document.getElementById("trxCountBadge").textContent = transactions.length + " trx";
-      document.getElementById("activeShiftInfo").textContent = activeStaff
-        ? `Shift: ${activeStaff.name} (${activeStaff.shift})`
-        : "Shift: Belum absen masuk";
-      document.getElementById("recapShiftStaff").textContent = activeStaff
-        ? `${activeStaff.name} (${activeStaff.shift})`
-        : "-";
-      document.getElementById("sumCount").textContent = transactions.length;
-      document.getElementById("sumCash").textContent = formatRupiah(cash);
-      document.getElementById("sumNonCash").textContent = formatRupiah(nonCash);
-      document.getElementById("sumOmzet").textContent = formatRupiah(omzet);
-    }
-
-    function renderHistory() {
-      const el = document.getElementById("historyList");
-      if (!transactions.length) {
-        el.innerHTML = '<div class="empty">Belum ada transaksi tercatat.</div>';
-        return;
-      }
-      el.innerHTML = transactions
-        .map(
-          (t) => `
-          <div class="list-item" style="display:block;">
-            <div style="display:flex; justify-content:space-between; font-weight:700;">
-              <span>${formatRupiah(t.total)}</span>
-              <span>${escapeHtml(t.method)} · ${t.time}</span>
-            </div>
-            <div class="muted" style="margin-top:3px;">
-              ${t.items.map((i) => `${escapeHtml(i.name)} (${i.qty}x)`).join(", ")}
-            </div>
-            <div class="muted">Kasir: ${escapeHtml(t.staff || "-")} · Bayar: ${formatRupiah(t.cash)} · Kembali: ${formatRupiah(t.change)}</div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function resetHistory() {
-      if (!transactions.length) return;
-      if (!checkAdminPin()) return;
-      if (!confirm("Tutup shift dan hapus riwayat transaksi shift ini? (Pastikan sudah kirim rekap WA bos)")) return;
-      transactions = [];
-      saveData(STORAGE_KEYS.transactions, transactions);
-      renderSummary();
-      renderHistory();
-    }
-
-    function renderAll() {
-      renderConfig();
-      renderMenus();
-      renderCart();
-      renderAttendance();
-      renderDues();
-      renderSummary();
-      renderHistory();
-    }
-
-    renderAll();
-  </script>
-</body>
-</html>
+      document.getElementById("cancelEditMenuBtn").classList.add
