@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vW Digital POS - Smart Cashier & Store System</title>
+  <title>vW. double-u - Digital Pos</title>
   <style>
     :root {
       --bg: #f4f1ea;
@@ -426,7 +426,7 @@
 
   <header>
     <div>
-      <div class="shop-title" id="headerShopName">vW Double-u</div>
+      <div class="shop-title" id="headerShopName">vW. double-u</div>
       <div class="shop-sub" id="headerShopSub">Digital Pos</div>
     </div>
     <div class="badge-shift" id="omzetHeader">Rp 0</div>
@@ -472,9 +472,9 @@
 
         <div class="row-form">
           <button class="btn btn-soft" onclick="setExactCash()">Uang Pas</button>
-          <button class="btn btn-soft" onclick="addCash(20000)">+20.000</button>
-          <button class="btn btn-soft" onclick="addCash(50000)">+50.000</button>
-          <button class="btn btn-soft" onclick="addCash(100000)">+100.000</button>
+          <button class="btn btn-soft" onclick="addCash(20000)">+20rb</button>
+          <button class="btn btn-soft" onclick="addCash(50000)">+50rb</button>
+          <button class="btn btn-soft" onclick="addCash(100000)">+100rb</button>
         </div>
 
         <div class="change-box" id="changeBox">
@@ -604,8 +604,8 @@
         <h3>pengaturan white-label/bisa Diedit</h3>
         <p class="muted" style="margin-top:0;">Atur identitas brand, kontak owner, dan PIN akses sebelum rilis ke outlet.</p>
         <div class="row-form">
-          <input type="text" id="cfgShopName" placeholder="nama owner" />
-          <input type="text" id="cfgShopSub" placeholder="Brand Tokoh" />
+          <input type="text" id="cfgShopName" placeholder="vW. double-u" />
+          <input type="text" id="cfgShopSub" placeholder="Digital Pos" />
         </div>
         <div class="row-form">
           <input type="tel" id="cfgBossWa" placeholder="Kontak Owner" />
@@ -635,21 +635,21 @@
     const REMOTE_LICENSE_CONFIG = {
       clientId: "klien-01",
       licenseUrl: "https://raw.githubusercontent.com/akmalgalaxys24-lang/vW-digitalkasir-/main/licenses.json",
-      cacheKey: "vw_kasir_remote_license_v4",
+      cacheKey: "vw_kasir_remote_license_v5",
       defaultWa: "6281244207788"
     };
 
     const STORAGE_KEYS = {
-      config: "vw_kasir_config_v4",
-      menus: "vw_kasir_menus_v4",
-      transactions: "vw_kasir_trx_v4",
-      attendance: "vw_kasir_att_v4",
-      dues: "vw_kasir_dues_v4"
+      config: "vw_kasir_config_v5",
+      menus: "vw_kasir_menus_v5",
+      transactions: "vw_kasir_trx_v5",
+      attendance: "vw_kasir_att_v5",
+      dues: "vw_kasir_dues_v5"
     };
 
     const defaultConfig = {
-      shopName: "nama owner",
-      shopSub: "Brand Tokoh",
+      shopName: "vW. double-u",
+      shopSub: "Digital Pos",
       bossWa: "",
       adminPin: ""
     };
@@ -717,11 +717,11 @@
     }
 
     function renderConfig() {
-      const ownerLabel = config.shopName || "nama owner";
-      const brandLabel = config.shopSub || "Brand Tokoh";
+      const ownerLabel = config.shopName || "vW. double-u";
+      const brandLabel = config.shopSub || "Digital Pos";
       document.getElementById("headerShopName").textContent = ownerLabel;
       document.getElementById("headerShopSub").textContent = brandLabel;
-      document.title = brandLabel + " - vW Digital POS";
+      document.title = ownerLabel + " - " + brandLabel;
 
       document.getElementById("cfgShopName").value = config.shopName || "";
       document.getElementById("cfgShopSub").value = config.shopSub || "";
@@ -731,8 +731,8 @@
 
     function saveShopConfig() {
       config = {
-        shopName: document.getElementById("cfgShopName").value.trim() || "nama owner",
-        shopSub: document.getElementById("cfgShopSub").value.trim() || "Brand Tokoh",
+        shopName: document.getElementById("cfgShopName").value.trim() || "vW. double-u",
+        shopSub: document.getElementById("cfgShopSub").value.trim() || "Digital Pos",
         bossWa: document.getElementById("cfgBossWa").value.replace(/[^0-9]/g, ""),
         adminPin: document.getElementById("cfgAdminPin").value.trim()
       };
@@ -1222,7 +1222,7 @@
         : "- Belum ada item terjual";
 
       return [
-        `*LAPORAN SHIFT - ${config.shopSub || "Brand Tokoh"}*`,
+        `*LAPORAN SHIFT - ${config.shopSub || "Digital Pos"}*`,
         `Owner: ${config.shopName || "-"}`,
         `Crew/Shift: ${getActiveShiftLabel()}`,
         `Date: ${new Date().toLocaleDateString("id-ID")}`,
