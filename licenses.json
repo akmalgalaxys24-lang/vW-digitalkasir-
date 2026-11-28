@@ -1,7 +1,7 @@
 {
   "klien-01": {
     "clientName": "vW Digital POS Outlet 01",
-    "status": "suspend",
+    "status": "active",
     "expiresAt": "2027-01-28",
     "graceDays": 3,
     "vw-admin": "6281244207788",
