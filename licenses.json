@@ -1,11 +1,10 @@
 {
   "klien-01": {
-    "clientName": "coffe name",
+    "clientName": "vW Digital POS Outlet 01",
     "status": "active",
     "expiresAt": "2026-12-28",
     "graceDays": 3,
-    "vW-digitalPosWa": "6281244207788",
-    "message": "Masa aktif langganan kasir telah berakhir. Silakan hubungi admin untuk perpanjangan."
+    "vW-admin": "6281244207788",
+    "message": "Lisensi vW Digital POS kamu udah expired nih. Gas chat admin buat perpanjang biar kasirnya balik live!"
   }
 }
-
