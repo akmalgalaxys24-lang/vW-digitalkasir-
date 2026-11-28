@@ -1,1 +1,11 @@
+{
+  "klien-01": {
+    "clientName": "coffe name",
+    "status": "active",
+    "expiresAt": "2026-12-28",
+    "graceDays": 3,
+    "vW-digitalPosWa": "6281244207788",
+    "message": "Masa aktif langganan kasir telah berakhir. Silakan hubungi admin untuk perpanjangan."
+  }
+}
 
