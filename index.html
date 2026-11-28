@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vW Digital POS - Smart Coffee & Drink Cashier</title>
+  <title>vW Digital POS - Smart Cashier & Store System</title>
   <style>
     :root {
       --bg: #f4f1ea;
@@ -446,7 +446,7 @@
     <!-- TAB 1: KASIR -->
     <section id="tab-kasir">
       <div class="card">
-        <h3>Katalog Menu</h3>
+        <h3>Katalog Produk & Menu</h3>
         <div class="grid-menu" id="menuGrid"></div>
       </div>
 
@@ -494,7 +494,7 @@
         <h3 id="menuFormTitle">MENU, TAMBAHAN MENU BARU</h3>
         <input type="hidden" id="editMenuId" value="" />
         <div class="row-form">
-          <input type="text" id="newMenuName" placeholder="Nama item (cth: Matcha Cloud Latte)" />
+          <input type="text" id="newMenuName" placeholder="Nama item / produk (cth: Matcha Latte / Croffle)" />
           <input type="number" id="newMenuPrice" placeholder="Price (cth: 18000)" inputmode="numeric" />
         </div>
         <div class="row-form">
@@ -507,13 +507,13 @@
           <button class="btn btn-soft" style="padding:6px 10px; font-size:12px;" onclick="clearPhotoInput()">Remove Foto</button>
         </div>
         <div class="row-form">
-          <button class="btn btn-primary" onclick="saveMenu()">Save Menu</button>
+          <button class="btn btn-primary" onclick="saveMenu()">Save Item</button>
           <button class="btn btn-soft hidden" id="cancelEditMenuBtn" onclick="resetMenuForm()">Cancel Edit</button>
         </div>
       </div>
 
       <div class="card">
-        <h3>List Menu Aktif</h3>
+        <h3>List Item Aktif</h3>
         <div id="manageMenuList"></div>
       </div>
     </section>
@@ -523,7 +523,7 @@
       <div class="card">
         <h3>Crew Attendance & Shift</h3>
         <div class="row-form">
-          <input type="text" id="staffNameInput" placeholder="Nama barista / kasir" />
+          <input type="text" id="staffNameInput" placeholder="Nama crew / kasir" />
           <select id="staffShiftSelect">
             <option value="Shift Pagi">Shift Pagi</option>
             <option value="Shift Siang">Shift Siang</option>
@@ -635,16 +635,16 @@
     const REMOTE_LICENSE_CONFIG = {
       clientId: "klien-01",
       licenseUrl: "https://raw.githubusercontent.com/akmalgalaxys24-lang/vW-digitalkasir-/main/licenses.json",
-      cacheKey: "vw_kasir_remote_license_v3",
+      cacheKey: "vw_kasir_remote_license_v4",
       defaultWa: "6281244207788"
     };
 
     const STORAGE_KEYS = {
-      config: "vw_kasir_config_v3",
-      menus: "vw_kasir_menus_v3",
-      transactions: "vw_kasir_trx_v3",
-      attendance: "vw_kasir_att_v3",
-      dues: "vw_kasir_dues_v3"
+      config: "vw_kasir_config_v4",
+      menus: "vw_kasir_menus_v4",
+      transactions: "vw_kasir_trx_v4",
+      attendance: "vw_kasir_att_v4",
+      dues: "vw_kasir_dues_v4"
     };
 
     const defaultConfig = {
@@ -655,10 +655,10 @@
     };
 
     const defaultMenus = [
-      { id: 1, name: "Aren Latte Signature", price: 15000, photo: "" },
-      { id: 2, name: "Iced Matcha Latte", price: 18000, photo: "" },
-      { id: 3, name: "Americano Bold", price: 12000, photo: "" },
-      { id: 4, name: "Choco Milk Shake", price: 16000, photo: "" }
+      { id: 1, name: "Signature Drink", price: 15000, photo: "" },
+      { id: 2, name: "Crispy Snack Pack", price: 18000, photo: "" },
+      { id: 3, name: "Daily Special Bowl", price: 22000, photo: "" },
+      { id: 4, name: "Fresh Chilled Refresh", price: 14000, photo: "" }
     ];
 
     let config = loadData(STORAGE_KEYS.config, defaultConfig);
@@ -833,7 +833,7 @@
       const item = menus.find((m) => String(m.id) === String(id));
       if (!item) return;
       document.getElementById("editMenuId").value = item.id;
-      document.getElementById("menuFormTitle").textContent = "Update Menu";
+      document.getElementById("menuFormTitle").textContent = "Update Item";
       document.getElementById("newMenuName").value = item.name;
       document.getElementById("newMenuPrice").value = item.price;
       document.getElementById("cancelEditMenuBtn").classList.remove("hidden");
@@ -872,7 +872,7 @@
       const manageList = document.getElementById("manageMenuList");
 
       if (!menus.length) {
-        grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Menu masih kosong. Tambah dulu di tab Menu.</div>`;
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Katalog masih kosong. Tambah dulu di tab Menu.</div>`;
       } else {
         grid.innerHTML = menus
           .map(
@@ -988,7 +988,7 @@
     function renderCart() {
       const cartList = document.getElementById("cartList");
       if (!cart.length) {
-        cartList.innerHTML = `<div class="empty">Order kosong. Tap menu di atas buat mulai.</div>`;
+        cartList.innerHTML = `<div class="empty">Order kosong. Tap item di atas buat mulai.</div>`;
       } else {
         cartList.innerHTML = cart
           .map(
@@ -1026,7 +1026,7 @@
     function checkout() {
       const total = getCartTotal();
       if (total <= 0) {
-        alert("Pilih minimal 1 menu dulu.");
+        alert("Pilih minimal 1 item dulu.");
         return;
       }
 
@@ -1064,7 +1064,7 @@
       const name = document.getElementById("staffNameInput").value.trim();
       const shift = document.getElementById("staffShiftSelect").value;
       if (!name) {
-        alert("Isi nama barista / kasir dulu.");
+        alert("Isi nama crew / kasir dulu.");
         return;
       }
       const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
@@ -1218,7 +1218,7 @@
       });
 
       const menuLines = Object.keys(itemSummary).length
-        ? Object.entries(itemSummary).map(([name, qty]) => `- ${name}: ${qty} cup`).join("\n")
+        ? Object.entries(itemSummary).map(([name, qty]) => `- ${name}: ${qty} pcs`).join("\n")
         : "- Belum ada item terjual";
 
       return [
@@ -1335,7 +1335,7 @@
         return {
           locked: true,
           title: "Lisensi On Hold",
-          desc: record.message || "Akses kasir lagi di-hold min. Gas kontak admin buat aktifin lagi!",
+          desc: record.message || "Akses POS lagi di-hold min. Gas kontak admin buat aktifin lagi!",
           wa: waContact
         };
       }
