@@ -12,21 +12,28 @@
       --card: #ffffff;
       --ink: #1e1b18;
       --muted: #6e655f;
-      --accent: #1f4e3d;
-      --accent-soft: #e7f0ec;
+      --accent: #3b2618;
+      --accent-soft: #efe6dc;
+      --green: #166534;
+      --green-bg: #dcfce7;
+      --red: #991b1b;
+      --red-bg: #fee2e2;
+      --amber: #92400e;
+      --amber-bg: #fef3c7;
       --border: #e5ddd2;
-      --danger-bg: #fee2e2;
-      --danger-ink: #991b1b;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
       padding: 16px;
     }
-    .wrap {
-      max-width: 760px;
+    .container {
+      max-width: 820px;
       margin: 0 auto;
       display: grid;
       gap: 14px;
@@ -35,336 +42,546 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(30, 27, 24, 0.03);
     }
-    .top {
+    .header-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand-lock {
-      display: inline-flex;
+    .brand-group {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .brand-locked-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       user-select: none;
     }
-    .muted { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
-    h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .section-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-top: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
     }
     label {
       display: block;
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     input, select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 14px;
       background: #fff;
       color: var(--ink);
+      font-size: 14px;
+    }
+    input:focus, select:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      align-items: center;
     }
     button {
-      padding: 10px 14px;
-      border-radius: 10px;
       border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
       background: var(--accent);
       color: #fff;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
     }
-    button.secondary {
+    button.soft {
       background: var(--accent-soft);
       color: var(--accent);
     }
-    .row {
-      display: flex;
+    button.danger {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
       gap: 10px;
-      align-items: center;
+      margin-top: 10px;
+    }
+    .menu-item {
+      text-align: left;
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
+      gap: 6px;
+    }
+    .menu-item:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .menu-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .menu-price {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stat-box {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-value {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 12px;
       margin-top: 8px;
+      background: #fff;
     }
     .report-box {
       background: #faf8f5;
       border: 1px dashed var(--border);
       border-radius: 12px;
       padding: 14px;
-      white-space: pre-line;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.55;
+      white-space: pre-line;
       margin-top: 10px;
     }
-    .lock-screen {
+    .locked-overlay {
       display: none;
-      background: var(--danger-bg);
-      color: var(--danger-ink);
+      background: var(--red-bg);
+      color: var(--red);
       border: 1px solid #fecaca;
       border-radius: 16px;
       padding: 20px;
     }
+    .status-note {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div id="lockScreen" class="lock-screen">
-      <h2 id="lockTitle">Akses Ditangguhkan</h2>
-      <p id="lockMessage" class="muted" style="color: inherit; margin-top: 6px;"></p>
-      <div style="margin-top: 12px;">
-        <a id="waAdminLink" href="#" target="_blank" style="color: inherit; font-weight: 700;">Hubungi Admin vW (V Double-u)</a>
-      </div>
+  <div class="container">
+    <!-- Layar Suspend / Lisensi Tidak Aktif -->
+    <div id="lockedScreen" class="locked-overlay">
+      <h2 id="lockedTitle" style="margin:0 0 6px;">Akses POS Ditangguhkan</h2>
+      <p id="lockedMessage" style="margin:0 0 12px; font-size:14px;"></p>
+      <a id="lockedWaBtn" href="#" target="_blank" style="display:inline-block; background:#991b1b; color:#fff; text-decoration:none; padding:10px 14px; border-radius:10px; font-weight:700; font-size:13px;">
+        Hubungi Admin vW (V Double-u)
+      </a>
     </div>
 
-    <div id="appContent">
-      <!-- Identitas Brand Utama (Terkunci) -->
-      <div class="card top">
-        <div>
-          <span class="brand-lock">vW (V Double-u) • Digital POS</span>
-          <p class="muted" id="clientBadge">ID Lisensi: memuat...</p>
+    <!-- Konten Utama Aplikasi -->
+    <div id="mainApp" style="display:grid; gap:14px;">
+      <!-- Header Brand Terkunci -->
+      <div class="card header-bar">
+        <div class="brand-group">
+          <img
+            src="https://akmalgalaxys24-lang.github.io/vW-digitalkasir-/99ba30fb-553c-4e8b-bb8c-5100672c37db.png"
+            alt="vW (V Double-u) Logo"
+            class="brand-logo"
+          />
+          <div>
+            <div class="brand-locked-title">vW (V Double-u)</div>
+            <div class="brand-sub" id="clientInfoText">Sistem Kasir • ID: klien-01</div>
+          </div>
         </div>
-        <div class="muted" id="licenseMeta">Status: memeriksa...</div>
+        <span id="licenseBadge" class="pill">Memeriksa Lisensi...</span>
       </div>
 
-      <!-- Profil Laporan Outlet (Bisa Diedit) -->
+      <!-- Identitas Laporan Outlet (Dapat Diedit) -->
       <div class="card">
-        <h3>Profil Laporan Outlet</h3>
-        <p class="muted">Atur identitas owner dan brand outlet untuk kebutuhan rekap laporan harian.</p>
+        <h2 class="section-title">Identitas Laporan Outlet</h2>
+        <p class="section-desc">Atur data owner dan brand outlet untuk rekap laporan harian ke owner.</p>
         <div class="grid-2">
           <div>
-            <label for="ownerInput">Nama Owner</label>
-            <input id="ownerInput" type="text" placeholder="Contoh: Hendra Wijaya" />
+            <label for="namaOwnerInput">Nama Owner</label>
+            <input id="namaOwnerInput" type="text" placeholder="Masukkan Nama Owner" />
           </div>
           <div>
-            <label for="outletBrandInput">Brand Outlet</label>
-            <input id="outletBrandInput" type="text" placeholder="Contoh: Urban Brew Bar" />
+            <label for="brandOutletInput">Brand Outlet</label>
+            <input id="brandOutletInput" type="text" placeholder="Masukkan Brand Outlet" />
           </div>
         </div>
-        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-          <button id="saveProfileBtn" type="button">Simpan Profil Outlet</button>
-          <span id="saveToast" class="muted" style="align-self: center;"></span>
+        <div class="btn-row">
+          <button type="button" id="saveOutletBtn">Simpan Identitas Outlet</button>
+          <span id="saveOutletNote" class="status-note"></span>
         </div>
       </div>
 
-      <!-- Transaksi Cepat & Laporan Owner -->
+      <!-- Ringkasan Shift -->
       <div class="card">
-        <h3>Input Penjualan Cepat</h3>
-        <div class="grid-2">
-          <div>
-            <label for="itemSelect">Menu / Paket</label>
-            <select id="itemSelect">
-              <option value="Signature Matcha Latte|28000">Signature Matcha Latte — Rp28.000</option>
-              <option value="Cold Brew Classic|24000">Cold Brew Classic — Rp24.000</option>
-              <option value="Butter Croissant|22000">Butter Croissant — Rp22.000</option>
-            </select>
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="stat-label">Brand Outlet</div>
+            <div class="stat-value" id="statBrandOutlet">Brand Outlet</div>
           </div>
-          <div>
-            <label for="qtyInput">Qty</label>
-            <input id="qtyInput" type="number" min="1" value="1" />
+          <div class="stat-box">
+            <div class="stat-label">Total Item</div>
+            <div class="stat-value" id="statTotalQty">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Omzet</div>
+            <div class="stat-value" id="statTotalOmzet">Rp 0</div>
           </div>
         </div>
-        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-          <button id="addTxBtn" type="button">Catat Transaksi</button>
-          <button id="resetTxBtn" class="secondary" type="button">Reset Rekap</button>
-        </div>
-        <div id="txList"></div>
       </div>
 
+      <!-- Katalog Cepat & Input Order -->
       <div class="card">
-        <div class="top">
-          <h3>Ringkasan Laporan ke Owner</h3>
-          <button id="copyReportBtn" class="secondary" type="button">Salin Laporan</button>
+        <h2 class="section-title">Order & Katalog Cepat</h2>
+        <p class="section-desc">Tap menu untuk langsung masuk ke keranjang atau input manual di bawah.</p>
+        <div class="menu-grid" id="quickMenuGrid"></div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div>
+            <label for="customItemName">Nama Item</label>
+            <input id="customItemName" type="text" placeholder="Contoh: Signature Matcha" />
+          </div>
+          <div>
+            <label for="customItemPrice">Harga Satuan (Rp)</label>
+            <input id="customItemPrice" type="number" min="0" step="500" placeholder="25000" />
+          </div>
         </div>
-        <div id="reportPreview" class="report-box"></div>
+        <div class="btn-row">
+          <button type="button" id="addCustomBtn">Tambah ke Order</button>
+          <button type="button" class="danger" id="clearOrderBtn">Kosongkan Order</button>
+        </div>
+
+        <div id="orderListContainer" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- Laporan Harian ke Owner -->
+      <div class="card">
+        <div class="header-bar">
+          <div>
+            <h2 class="section-title">Laporan Harian Owner</h2>
+            <p class="section-desc" style="margin:0;">Siap salin untuk dikirim ke owner outlet.</p>
+          </div>
+          <button type="button" class="soft" id="copyReportBtn">Salin Laporan</button>
+        </div>
+        <div id="reportOutput" class="report-box"></div>
       </div>
     </div>
   </div>
 
   <script>
-    // Konfigurasi remote lisensi di repositori utama
-    const LICENSE_URL = "https://raw.githubusercontent.com/akmalgalaxys24-lang/vW-digitalkasir-/main/licenses.json";
-    const params = new URLSearchParams(window.location.search);
-    const CLIENT_ID = (params.get("client") || "klien-01").trim();
+    const LICENSE_JSON_URL = "https://raw.githubusercontent.com/akmalgalaxys24-lang/vW-digitalkasir-/main/licenses.json";
+    const urlParams = new URLSearchParams(window.location.search);
+    const CLIENT_ID = (urlParams.get("client") || "klien-01").trim();
 
-    const STORAGE_KEYS = {
-      owner: `vw_pos_owner_${CLIENT_ID}`,
-      outletBrand: `vw_pos_outlet_brand_${CLIENT_ID}`,
-      tx: `vw_pos_tx_${CLIENT_ID}`
+    // Brand sistem utama dikunci mati
+    const LOCKED_SYSTEM_BRAND = "vW (V Double-u)";
+
+    const KEYS = {
+      owner: `vw_pos_nama_owner_${CLIENT_ID}`,
+      outletBrand: `vw_pos_brand_outlet_${CLIENT_ID}`,
+      orders: `vw_pos_orders_${CLIENT_ID}`
     };
 
-    const ownerInput = document.getElementById("ownerInput");
-    const outletBrandInput = document.getElementById("outletBrandInput");
-    const saveProfileBtn = document.getElementById("saveProfileBtn");
-    const saveToast = document.getElementById("saveToast");
-    const itemSelect = document.getElementById("itemSelect");
-    const qtyInput = document.getElementById("qtyInput");
-    const addTxBtn = document.getElementById("addTxBtn");
-    const resetTxBtn = document.getElementById("resetTxBtn");
-    const txList = document.getElementById("txList");
-    const reportPreview = document.getElementById("reportPreview");
+    const CATALOG = [
+      { name: "Signature Matcha", price: 28000 },
+      { name: "Iced Americano", price: 22000 },
+      { name: "Caramel Latte", price: 26000 },
+      { name: "Butter Croissant", price: 24000 }
+    ];
+
+    const namaOwnerInput = document.getElementById("namaOwnerInput");
+    const brandOutletInput = document.getElementById("brandOutletInput");
+    const saveOutletBtn = document.getElementById("saveOutletBtn");
+    const saveOutletNote = document.getElementById("saveOutletNote");
+    const quickMenuGrid = document.getElementById("quickMenuGrid");
+    const customItemName = document.getElementById("customItemName");
+    const customItemPrice = document.getElementById("customItemPrice");
+    const addCustomBtn = document.getElementById("addCustomBtn");
+    const clearOrderBtn = document.getElementById("clearOrderBtn");
+    const orderListContainer = document.getElementById("orderListContainer");
+    const reportOutput = document.getElementById("reportOutput");
     const copyReportBtn = document.getElementById("copyReportBtn");
 
-    document.getElementById("clientBadge").textContent = `ID Lisensi: ${CLIENT_ID}`;
+    document.getElementById("clientInfoText").textContent = `Sistem Kasir • ID: ${CLIENT_ID}`;
 
-    function getProfile() {
+    function formatRupiah(amount) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(Number(amount) || 0);
+    }
+
+    function getOutletIdentity() {
+      const rawOwner = (localStorage.getItem(KEYS.owner) || "").trim();
+      const rawBrand = (localStorage.getItem(KEYS.outletBrand) || "").trim();
       return {
-        owner: (localStorage.getItem(STORAGE_KEYS.owner) || "Nama Owner").trim() || "Nama Owner",
-        outletBrand: (localStorage.getItem(STORAGE_KEYS.outletBrand) || "Brand Outlet").trim() || "Brand Outlet"
+        namaOwner: rawOwner || "Nama Owner",
+        brandOutlet: rawBrand || "Brand Outlet"
       };
     }
 
-    function getTransactions() {
+    function getOrders() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEYS.tx) || "[]");
+        const parsed = JSON.parse(localStorage.getItem(KEYS.orders) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
       } catch {
         return [];
       }
     }
 
-    function saveTransactions(list) {
-      localStorage.setItem(STORAGE_KEYS.tx, JSON.stringify(list));
+    function saveOrders(items) {
+      localStorage.setItem(KEYS.orders, JSON.stringify(items));
     }
 
-    function formatIDR(num) {
-      return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0
-      }).format(num);
+    function addOrderItem(name, price) {
+      const cleanName = String(name || "").trim();
+      const cleanPrice = Math.max(0, Number(price) || 0);
+      if (!cleanName) return;
+
+      const items = getOrders();
+      const existing = items.find((i) => i.name.toLowerCase() === cleanName.toLowerCase() && i.price === cleanPrice);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        items.push({ name: cleanName, price: cleanPrice, qty: 1 });
+      }
+      saveOrders(items);
+      render();
     }
 
-    function renderAll() {
-      const profile = getProfile();
-      const tx = getTransactions();
-      const totalOmzet = tx.reduce((acc, item) => acc + item.subtotal, 0);
-      const totalItem = tx.reduce((acc, item) => acc + item.qty, 0);
-
-      txList.innerHTML = tx.length
-        ? tx.map((item, idx) => `
-            <div class="row">
-              <div>
-                <strong>${item.name}</strong>
-                <div class="muted">${item.qty} x ${formatIDR(item.price)}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <strong>${formatIDR(item.subtotal)}</strong>
-                <button type="button" class="secondary" onclick="removeTx(${idx})">Hapus</button>
-              </div>
-            </div>
-          `).join("")
-        : `<p class="muted" style="margin-top:10px;">Belum ada transaksi tercatat hari ini.</p>`;
-
-      reportPreview.textContent = [
-        `LAPORAN HARIAN OUTLET — vW (V Double-u) Digital POS`,
-        `Brand Outlet : ${profile.outletBrand}`,
-        `Nama Owner   : ${profile.owner}`,
-        `Total Item   : ${totalItem} pcs`,
-        `Total Omzet  : ${formatIDR(totalOmzet)}`
-      ].join("\n");
-    }
-
-    window.removeTx = function(index) {
-      const tx = getTransactions();
-      tx.splice(index, 1);
-      saveTransactions(tx);
-      renderAll();
+    window.changeQty = function(index, delta) {
+      const items = getOrders();
+      if (!items[index]) return;
+      items[index].qty += delta;
+      if (items[index].qty <= 0) {
+        items.splice(index, 1);
+      }
+      saveOrders(items);
+      render();
     };
 
-    saveProfileBtn.addEventListener("click", () => {
-      localStorage.setItem(STORAGE_KEYS.owner, ownerInput.value.trim() || "Nama Owner");
-      localStorage.setItem(STORAGE_KEYS.outletBrand, outletBrandInput.value.trim() || "Brand Outlet");
-      saveToast.textContent = "Tersimpan untuk laporan outlet.";
-      renderAll();
-      setTimeout(() => { saveToast.textContent = ""; }, 2000);
+    function renderCatalog() {
+      quickMenuGrid.innerHTML = CATALOG.map(
+        (item) => `
+          <button type="button" class="menu-item" onclick="addOrderItem('${item.name.replace(/'/g, "\\'")}', ${item.price})">
+            <span class="menu-name">${item.name}</span>
+            <span class="menu-price">${formatRupiah(item.price)}</span>
+          </button>
+        `
+      ).join("");
+    }
+
+    function render() {
+      const identity = getOutletIdentity();
+      const items = getOrders();
+
+      document.getElementById("statBrandOutlet").textContent = identity.brandOutlet;
+
+      const totalQty = items.reduce((sum, i) => sum + i.qty, 0);
+      const totalOmzet = items.reduce((sum, i) => sum + i.qty * i.price, 0);
+
+      document.getElementById("statTotalQty").textContent = String(totalQty);
+      document.getElementById("statTotalOmzet").textContent = formatRupiah(totalOmzet);
+
+      if (!items.length) {
+        orderListContainer.innerHTML = `<p style="font-size:13px; color:var(--muted); margin:8px 0 0;">Belum ada item dalam order aktif.</p>`;
+      } else {
+        orderListContainer.innerHTML = items
+          .map(
+            (item, idx) => `
+              <div class="tx-item">
+                <div>
+                  <div style="font-weight:700; font-size:14px;">${item.name}</div>
+                  <div style="font-size:12px; color:var(--muted);">${formatRupiah(item.price)} × ${item.qty}</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <strong style="font-size:13px; margin-right:4px;">${formatRupiah(item.price * item.qty)}</strong>
+                  <button type="button" class="soft" onclick="changeQty(${idx}, -1)">-</button>
+                  <button type="button" class="soft" onclick="changeQty(${idx}, 1)">+</button>
+                </div>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      const lines = [
+        `REKAP OUTLET — ${LOCKED_SYSTEM_BRAND}`,
+        `Brand Outlet : ${identity.brandOutlet}`,
+        `Nama Owner   : ${identity.namaOwner}`,
+        `ID Lisensi   : ${CLIENT_ID}`,
+        `Total Item   : ${totalQty}`,
+        `Total Omzet  : ${formatRupiah(totalOmzet)}`
+      ];
+
+      if (items.length) {
+        lines.push("", "Detail Order:");
+        items.forEach((item) => {
+          lines.push(`• ${item.name} (${item.qty}x) = ${formatRupiah(item.price * item.qty)}`);
+        });
+      }
+
+      reportOutput.textContent = lines.join("\n");
+    }
+
+    saveOutletBtn.addEventListener("click", () => {
+      localStorage.setItem(KEYS.owner, namaOwnerInput.value.trim());
+      localStorage.setItem(KEYS.outletBrand, brandOutletInput.value.trim());
+      saveOutletNote.textContent = "Identitas outlet tersimpan.";
+      render();
+      setTimeout(() => {
+        saveOutletNote.textContent = "";
+      }, 2000);
     });
 
-    addTxBtn.addEventListener("click", () => {
-      const [name, priceStr] = itemSelect.value.split("|");
-      const price = Number(priceStr) || 0;
-      const qty = Math.max(1, Number(qtyInput.value) || 1);
-      const tx = getTransactions();
-      tx.push({ name, price, qty, subtotal: price * qty });
-      saveTransactions(tx);
-      qtyInput.value = 1;
-      renderAll();
+    addCustomBtn.addEventListener("click", () => {
+      addOrderItem(customItemName.value, customItemPrice.value);
+      customItemName.value = "";
+      customItemPrice.value = "";
     });
 
-    resetTxBtn.addEventListener("click", () => {
-      saveTransactions([]);
-      renderAll();
+    clearOrderBtn.addEventListener("click", () => {
+      saveOrders([]);
+      render();
     });
 
     copyReportBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(reportPreview.textContent);
+        await navigator.clipboard.writeText(reportOutput.textContent);
         copyReportBtn.textContent = "Tersalin";
-        setTimeout(() => { copyReportBtn.textContent = "Salin Laporan"; }, 1500);
+        setTimeout(() => {
+          copyReportBtn.textContent = "Salin Laporan";
+        }, 1500);
       } catch {
-        copyReportBtn.textContent = "Gagal Salin";
+        copyReportBtn.textContent = "Salin Manual";
       }
     });
 
-    async function checkLicense() {
-      const metaEl = document.getElementById("licenseMeta");
-      const lockScreen = document.getElementById("lockScreen");
-      const appContent = document.getElementById("appContent");
+    async function verifyLicense() {
+      const badge = document.getElementById("licenseBadge");
+      const lockedScreen = document.getElementById("lockedScreen");
+      const mainApp = document.getElementById("mainApp");
 
       try {
-        const res = await fetch(`${LICENSE_URL}?t=${Date.now()}`, { cache: "no-store" });
-        const data = await res.json();
-        const cfg = data[CLIENT_ID];
+        const res = await fetch(`${LICENSE_JSON_URL}?ts=${Date.now()}`, { cache: "no-store" });
+        const db = await res.json();
+        const clientData = db[CLIENT_ID];
 
-        if (!cfg) {
-          metaEl.textContent = "Lisensi: ID tidak terdaftar";
-          lockScreen.style.display = "block";
-          appContent.style.display = "none";
-          document.getElementById("lockTitle").textContent = "Lisensi Tidak Ditemukan";
-          document.getElementById("lockMessage").textContent = `ID klien "${CLIENT_ID}" belum terdaftar di sistem lisensi.`;
+        if (!clientData) {
+          badge.textContent = "Lisensi Tidak Terdaftar";
+          badge.classList.add("warn");
+          lockedScreen.style.display = "block";
+          mainApp.style.display = "none";
+          document.getElementById("lockedTitle").textContent = "ID Lisensi Tidak Ditemukan";
+          document.getElementById("lockedMessage").textContent = `Lisensi untuk "${CLIENT_ID}" belum aktif di sistem ${LOCKED_SYSTEM_BRAND}.`;
           return;
         }
 
-        const adminWa = (cfg["vw-admin"] || "6281244207788").replace(/\D/g, "");
-        document.getElementById("waAdminLink").href = `https://wa.me/${adminWa}`;
+        const adminPhone = String(clientData["vw-admin"] || "6281244207788").replace(/\D/g, "");
+        document.getElementById("lockedWaBtn").href = `https://wa.me/${adminPhone}`;
 
-        if (cfg.status !== "active") {
-          metaEl.textContent = `Status: ${cfg.status}`;
-          lockScreen.style.display = "block";
-          appContent.style.display = "none";
-          document.getElementById("lockTitle").textContent = "Akses POS Ditangguhkan";
-          document.getElementById("lockMessage").textContent = cfg.message || "Lisensi sedang ditangguhkan. Hubungi admin untuk aktivasi.";
+        if (clientData.status !== "active") {
+          badge.textContent = `Status: ${clientData.status}`;
+          badge.classList.add("warn");
+          lockedScreen.style.display = "block";
+          mainApp.style.display = "none";
+          document.getElementById("lockedTitle").textContent = "Akses POS Ditangguhkan";
+          document.getElementById("lockedMessage").textContent =
+            clientData.message || `Lisensi ${LOCKED_SYSTEM_BRAND} sedang ditangguhkan. Hubungi admin untuk aktivasi ulang.`;
           return;
         }
 
-        metaEl.textContent = `Status: active • Exp: ${cfg.expiresAt || "-"}`;
-      } catch (err) {
-        metaEl.textContent = "Status: mode offline/cek ulang";
+        badge.textContent = `Aktif • Exp ${clientData.expiresAt || "-"}`;
+      } catch {
+        badge.textContent = "Mode Offline";
+        badge.classList.add("warn");
       }
     }
 
-    // Inisialisasi awal
-    const saved = getProfile();
-    if (localStorage.getItem(STORAGE_KEYS.owner)) ownerInput.value = saved.owner;
-    if (localStorage.getItem(STORAGE_KEYS.outletBrand)) outletBrandInput.value = saved.outletBrand;
-    renderAll();
-    checkLicense();
+    const initialIdentity = getOutletIdentity();
+    if (localStorage.getItem(KEYS.owner)) namaOwnerInput.value = initialIdentity.namaOwner;
+    if (localStorage.getItem(KEYS.outletBrand)) brandOutletInput.value = initialIdentity.brandOutlet;
+
+    renderCatalog();
+    render();
+    verifyLicense();
   </script>
 </body>
 </html>
