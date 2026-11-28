@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasir Kopi Digital</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --card: #ffffff;
+      --ink: #1e1b18;
+      --muted: #6e655f;
+      --accent: #3b2618;
+      --accent-soft: #efe6dc;
+      --green: #166534;
+      --green-bg: #dcfce7;
+      --red: #991b1b;
+      --red-bg: #fee2e2;
+      --amber: #92400e;
+      --amber-bg: #fef3c7;
+      --border: #e5ddd2;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 78px;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .shop-title { font-weight: 700; font-size: 16px; }
+    .shop-sub { font-size: 12px; opacity: 0.85; }
+    .container { padding: 14px; max-width: 640px; margin: 0 auto; }
+    .banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .banner-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
+    .banner-grace { background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    h3 { margin: 0 0 10px; font-size: 15px; }
+    .grid-menu {
+      display: grid;
+      grid-template-columns: repeat
