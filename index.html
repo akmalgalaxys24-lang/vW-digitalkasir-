@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VW Kasir - POS Kafe & Minuman</title>
+  <title>vW Digital POS - Kafe & Minuman</title>
   <style>
     :root {
       --bg: #f4f1ea;
@@ -366,15 +366,15 @@
 <body>
   <header>
     <div>
-      <div class="shop-title" id="headerShopName">VW Kasir</div>
-      <div class="shop-sub" id="headerShopSub">Kasir Kopi & Minuman Digital</div>
+      <div class="shop-title" id="headerShopName">vW Digital Pos</div>
+      <div class="shop-sub" id="headerShopSub">Digital Pos Kopi & Minuman</div>
     </div>
     <div class="badge-shift" id="omzetHeader">Rp 0</div>
   </header>
 
   <div class="container">
     <div class="banner banner-danger hidden" id="dueAlertBanner">
-      <span id="dueAlertText">Ada tagihan jatuh tempo!</span>
+      <span id="dueAlertText">Ada masa tenggang vW Digital Pos!</span>
       <button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="switchTab('tempo')">Cek</button>
     </div>
 
@@ -423,7 +423,7 @@
         </div>
 
         <div class="row-form" style="margin-top:12px;">
-          <button class="btn btn-green" style="width:100%; padding:12px;" onclick="checkout()">Simpan Transaksi</button>
+          <button class="btn btn-green" style="width:100%; padding:12px;" onclick="checkout()">Next/Selanjutnya</button>
         </div>
       </div>
     </section>
@@ -470,7 +470,7 @@
           </select>
         </div>
         <div class="row-form">
-          <button class="btn btn-green" style="flex:1;" onclick="clockIn()">Absen Masuk (Mulai Shift)</button>
+          <button class="btn btn-green" style="flex:1;" onclick="clockIn()">Masuk (Mulai Shift)</button>
           <button class="btn btn-soft" style="flex:1;" onclick="clockOutLatest()">Absen Pulang</button>
         </div>
       </div>
@@ -508,7 +508,7 @@
     <!-- TAB 5: REKAP SHIFT, WA BOS & PENGATURAN KAFE -->
     <section id="tab-rekap" class="hidden">
       <div class="card">
-        <h3>Rekapan Shift & Kirim WhatsApp Bos</h3>
+        <h3>Riwayat Shift/transaksi & Kirim WhatsApp Owner</h3>
         <div class="summary-line">
           <span>Kasir / Shift Aktif</span>
           <strong id="recapShiftStaff">-</strong>
@@ -531,7 +531,7 @@
         </div>
 
         <div class="row-form" style="margin-top:12px;">
-          <button class="btn btn-green" style="width:100%; padding:12px;" onclick="sendRecapToWhatsApp()">Kirim Rekap Shift ke WhatsApp Bos</button>
+          <button class="btn btn-green" style="width:100%; padding:12px;" onclick="sendRecapToWhatsApp()">Kirim Rekap Shift ke WhatsApp Owner</button>
         </div>
         <div class="row-form">
           <button class="btn btn-soft" style="flex:1;" onclick="copyRecapText()">Salin Teks Rekap</button>
@@ -541,7 +541,7 @@
 
       <div class="card">
         <h3>Pengaturan Kafe (White-Label / Bisa Diedit)</h3>
-        <p class="muted" style="margin-top:0;">Ubah identitas kafe, nomor WhatsApp bos, dan PIN admin jika dijual atau dipakai kafe lain.</p>
+        <p class="muted" style="margin-top:0;">Ubah identitas kafe, nomor WhatsApp owner, dan PIN vW jika dijual atau dipakai kafe lain.</p>
         <div class="row-form">
           <input type="text" id="cfgShopName" placeholder="Nama Kafe / Brand" />
           <input type="text" id="cfgShopSub" placeholder="Tagline / Cabang" />
