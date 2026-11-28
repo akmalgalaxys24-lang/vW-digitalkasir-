@@ -23,4 +23,20 @@
     "vw-admin": "6281244207788",
     "message": "Masa aktif lisensi sudah berakhir. Silakan hubungi admin untuk perpanjangan."
   }
+  "klien-04": {
+    "clientName": "Outlet Klien 04",
+    "status": "active",
+    "expiresAt": "2027-01-29",
+    "graceDays": 3,
+    "vw-admin": "6281244207788",
+    "message": "Masa aktif lisensi sudah berakhir. Silakan hubungi admin untuk perpanjangan."
+  },
+  "klien-05": {
+    "clientName": "Outlet Klien 05",
+    "status": "active",
+    "expiresAt": "2027-02-28",
+    "graceDays": 3,
+    "vw-admin": "6281244207788",
+    "message": "Masa aktif lisensi sudah berakhir. Silakan hubungi admin untuk perpanjangan."
+  }
 }
