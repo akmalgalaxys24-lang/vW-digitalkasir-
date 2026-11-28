@@ -43,7 +43,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .shop-title {
@@ -126,7 +126,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
-      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.08s ease, border-color 0.15s ease;
     }
 
     .menu-btn:active {
@@ -184,3 +184,548 @@
 
     .btn-green {
       background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: #fca5a5;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .summary-total {
+      font-size: 17px;
+      font-weight: 700;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .change-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .change-box.kurang {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .history-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 25;
+    }
+
+    .nav-btn {
+      padding: 12px 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="shop-title">VW Kasir</div>
+      <div class="shop-sub">Kasir Kopi & Minuman Digital</div>
+    </div>
+    <div class="badge-shift" id="omzetHeader">Rp 0</div>
+  </header>
+
+  <div class="container">
+    <div class="banner banner-warn" id="infoBanner">
+      <span>Data tersimpan otomatis di browser HP ini.</span>
+      <strong id="trxCountBadge">0 trx</strong>
+    </div>
+
+    <section id="tab-kasir">
+      <div class="card">
+        <h3>Pilih Menu</h3>
+        <div class="grid-menu" id="menuGrid"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0;">Pesanan Aktif</h3>
+          <button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="clearCart()">Kosongkan</button>
+        </div>
+        <div id="cartList"></div>
+
+        <div class="summary-line summary-total">
+          <span>Total Bayar</span>
+          <span id="totalText">Rp 0</span>
+        </div>
+
+        <div class="row-form">
+          <input type="number" id="cashInput" placeholder="Uang diterima (Rp)" inputmode="numeric" oninput="renderChange()" />
+          <select id="paymentMethod">
+            <option value="Tunai">Tunai</option>
+            <option value="QRIS / Transfer">QRIS / Transfer</option>
+          </select>
+        </div>
+
+        <div class="row-form">
+          <button class="btn btn-soft" onclick="setExactCash()">Uang Pas</button>
+          <button class="btn btn-soft" onclick="addCash(20000)">+20rb</button>
+          <button class="btn btn-soft" onclick="addCash(50000)">+50rb</button>
+          <button class="btn btn-soft" onclick="addCash(100000)">+100rb</button>
+        </div>
+
+        <div class="change-box" id="changeBox">
+          <span>Kembalian</span>
+          <span id="changeText">Rp 0</span>
+        </div>
+
+        <div class="row-form" style="margin-top:12px;">
+          <button class="btn btn-green" style="width:100%; padding:12px;" onclick="checkout()">Simpan Transaksi</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-menu" class="hidden">
+      <div class="card">
+        <h3>Tambah Menu Baru</h3>
+        <div class="row-form">
+          <input type="text" id="newMenuName" placeholder="Nama menu (cth: Es Kopi Susu)" />
+          <input type="number" id="newMenuPrice" placeholder="Harga (cth: 12000)" inputmode="numeric" />
+          <button class="btn btn-primary" onclick="addMenu()">Tambah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Daftar Menu</h3>
+        <div id="manageMenuList"></div>
+      </div>
+    </section>
+
+    <section id="tab-riwayat" class="hidden">
+      <div class="card">
+        <h3>Ringkasan Hari Ini</h3>
+        <div class="summary-line">
+          <span>Jumlah Transaksi</span>
+          <strong id="sumCount">0</strong>
+        </div>
+        <div class="summary-line summary-total">
+          <span>Total Pendapatan</span>
+          <span id="sumOmzet">Rp 0</span>
+        </div>
+        <div class="row-form" style="margin-top:12px;">
+          <button class="btn btn-danger" onclick="resetHistory()">Hapus Riwayat</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Riwayat Transaksi</h3>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-kasir" onclick="switchTab('kasir')">Kasir</button>
+    <button class="nav-btn" id="nav-menu" onclick="switchTab('menu')">Menu</button>
+    <button class="nav-btn" id="nav-riwayat" onclick="switchTab('riwayat')">Riwayat</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEYS = {
+      menus: "vw_kasir_menus_v1",
+      transactions: "vw_kasir_trx_v1"
+    };
+
+    const defaultMenus = [
+      { id: 1, name: "Kopi Susu Gula Aren", price: 12000 },
+      { id: 2, name: "Iced Matcha Latte", price: 15000 },
+      { id: 3, name: "Americano / Kopi Hitam", price: 10000 },
+      { id: 4, name: "Coklat Susu Dingin", price: 13000 }
+    ];
+
+    let menus = loadData(STORAGE_KEYS.menus, defaultMenus);
+    let transactions = loadData(STORAGE_KEYS.transactions, []);
+    let cart = [];
+
+    function loadData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveData(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function switchTab(tab) {
+      ["kasir", "menu", "riwayat"].forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+      renderAll();
+    }
+
+    function renderMenus() {
+      const grid = document.getElementById("menuGrid");
+      const manage = document.getElementById("manageMenuList");
+
+      if (!menus.length) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1;">Belum ada menu. Tambahkan di tab Menu.</div>';
+        manage.innerHTML = '<div class="empty">Belum ada menu.</div>';
+        return;
+      }
+
+      grid.innerHTML = menus
+        .map(
+          (m) => `
+          <button class="menu-btn" onclick="addToCart(${m.id})">
+            <div class="menu-name">${escapeHtml(m.name)}</div>
+            <div class="menu-price">${formatRupiah(m.price)}</div>
+          </button>
+        `
+        )
+        .join("");
+
+      manage.innerHTML = menus
+        .map(
+          (m) => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:600;">${escapeHtml(m.name)}</div>
+              <div class="muted">${formatRupiah(m.price)}</div>
+            </div>
+            <button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="deleteMenu(${m.id})">Hapus</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function addMenu() {
+      const nameEl = document.getElementById("newMenuName");
+      const priceEl = document.getElementById("newMenuPrice");
+      const name = nameEl.value.trim();
+      const price = Number(priceEl.value);
+
+      if (!name || !price || price <= 0) {
+        alert("Isi nama menu dan harga yang valid.");
+        return;
+      }
+
+      menus.push({
+        id: Date.now(),
+        name,
+        price
+      });
+      saveData(STORAGE_KEYS.menus, menus);
+      nameEl.value = "";
+      priceEl.value = "";
+      renderMenus();
+    }
+
+    function deleteMenu(id) {
+      menus = menus.filter((m) => m.id !== id);
+      saveData(STORAGE_KEYS.menus, menus);
+      renderMenus();
+    }
+
+    function addToCart(menuId) {
+      const item = menus.find((m) => m.id === menuId);
+      if (!item) return;
+
+      const existing = cart.find((c) => c.id === menuId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function changeQty(menuId, delta) {
+      const idx = cart.findIndex((c) => c.id === menuId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      document.getElementById("cashInput").value = "";
+      renderCart();
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function setExactCash() {
+      document.getElementById("cashInput").value = getCartTotal() || "";
+      renderChange();
+    }
+
+    function addCash(amount) {
+      const el = document.getElementById("cashInput");
+      const current = Number(el.value || 0);
+      el.value = current + amount;
+      renderChange();
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cartList");
+      const total = getCartTotal();
+      document.getElementById("totalText").textContent = formatRupiah(total);
+
+      if (!cart.length) {
+        list.innerHTML = '<div class="empty">Belum ada item dipilih.</div>';
+        renderChange();
+        return;
+      }
+
+      list.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:600;">${escapeHtml(item.name)}</div>
+              <div class="muted">${formatRupiah(item.price)} x ${item.qty} = ${formatRupiah(item.price * item.qty)}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <strong style="min-width:18px; text-align:center;">${item.qty}</strong>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      renderChange();
+    }
+
+    function renderChange() {
+      const total = getCartTotal();
+      const cash = Number(document.getElementById("cashInput").value || 0);
+      const box = document.getElementById("changeBox");
+      const text = document.getElementById("changeText");
+
+      if (cash === 0 && total === 0) {
+        box.classList.remove("kurang");
+        text.textContent = formatRupiah(0);
+        return;
+      }
+
+      const diff = cash - total;
+      if (diff < 0) {
+        box.classList.add("kurang");
+        text.textContent = "Kurang " + formatRupiah(Math.abs(diff));
+      } else {
+        box.classList.remove("kurang");
+        text.textContent = formatRupiah(diff);
+      }
+    }
+
+    function checkout() {
+      const total = getCartTotal();
+      if (!cart.length || total <= 0) {
+        alert("Pilih minimal 1 menu terlebih dahulu.");
+        return;
+      }
+
+      const method = document.getElementById("paymentMethod").value;
+      const cashInput = document.getElementById("cashInput");
+      let cash = Number(cashInput.value || 0);
+
+      if (method === "QRIS / Transfer" && cash === 0) {
+        cash = total;
+      }
+
+      if (cash < total) {
+        alert("Uang diterima masih kurang dari total bayar.");
+        return;
+      }
+
+      const trx = {
+        id: Date.now(),
+        time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }),
+        date: new Date().toLocaleDateString("id-ID"),
+        items: cart.map((i) => ({ name: i.name, qty: i.qty, price: i.price })),
+        total,
+        cash,
+        change: cash - total,
+        method
+      };
+
+      transactions.unshift(trx);
+      saveData(STORAGE_KEYS.transactions, transactions);
+      clearCart();
+      renderSummary();
+      renderHistory();
+      alert("Transaksi tersimpan! Kembalian: " + formatRupiah(trx.change));
+    }
+
+    function renderSummary() {
+      const omzet = transactions.reduce((sum, t) => sum + t.total, 0);
+      document.getElementById("omzetHeader").textContent = formatRupiah(omzet);
+      document.getElementById("trxCountBadge").textContent = transactions.length + " trx";
+      document.getElementById("sumCount").textContent = transactions.length;
+      document.getElementById("sumOmzet").textContent = formatRupiah(omzet);
+    }
+
+    function renderHistory() {
+      const el = document.getElementById("historyList");
+      if (!transactions.length) {
+        el.innerHTML = '<div class="empty">Belum ada transaksi tercatat.</div>';
+        return;
+      }
+
+      el.innerHTML = transactions
+        .map(
+          (t) => `
+          <div class="history-item">
+            <div style="display:flex; justify-content:space-between; font-weight:700;">
+              <span>${formatRupiah(t.total)}</span>
+              <span>${escapeHtml(t.method)} · ${t.time}</span>
+            </div>
+            <div class="muted" style="margin-top:4px;">
+              ${t.items.map((i) => `${escapeHtml(i.name)} (${i.qty}x)`).join(", ")}
+            </div>
+            <div class="muted">Bayar: ${formatRupiah(t.cash)} · Kembali: ${formatRupiah(t.change)}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function resetHistory() {
+      if (!transactions.length) return;
+      if (!confirm("Hapus semua riwayat transaksi?")) return;
+      transactions = [];
+      saveData(STORAGE_KEYS.transactions, transactions);
+      renderSummary();
+      renderHistory();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      renderMenus();
+      renderCart();
+      renderSummary();
+      renderHistory();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
