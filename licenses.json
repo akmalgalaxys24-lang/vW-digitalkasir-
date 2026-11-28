@@ -7,36 +7,3 @@
     "vw-admin": "6281244207788",
     "message": "Lisensi vW Digital POS kamu lagi di-hold nih. Gas chat admin buat aktifin lagi!"
   },
-  "klien-02": {
-    "clientName": "Outlet Klien 02",
-    "status": "suspended",
-    "expiresAt": "2027-01-29",
-    "graceDays": 3,
-    "vw-admin": "6281244207788",
-    "message": "Masa aktif lisensi sudah berakhir. Silakan hubungi admin untuk perpanjangan."
-  },
-  "klien-03": {
-    "clientName": "Outlet Klien 03",
-    "status": "active",
-    "expiresAt": "2027-02-28",
-    "graceDays": 3,
-    "vw-admin": "6281244207788",
-    "message": "Masa aktif lisensi sudah berakhir. Silakan hubungi admin untuk perpanjangan."
-  }
-  "klien-04": {
-    "clientName": "Outlet Klien 04",
-    "status": "active",
-    "expiresAt": "2027-01-29",
-    "graceDays": 3,
-    "vw-admin": "6281244207788",
-    "message": "Masa aktif lisensi sudah berakhir. Silakan hubungi admin untuk perpanjangan."
-  },
-  "klien-05": {
-    "clientName": "Outlet Klien 05",
-    "status": "active",
-    "expiresAt": "2027-02-28",
-    "graceDays": 3,
-    "vw-admin": "6281244207788",
-    "message": "Masa aktif lisensi sudah berakhir. Silakan hubungi admin untuk perpanjangan."
-  }
-}
