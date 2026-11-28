@@ -5,11 +5,11 @@
     "expiresAt": "2026-12-28",
     "graceDays": 3,
     "vw-admin": "6281244207788",
-    "message":"Lisensi vW Digital POS kamu lagi di-hold nih. Gas chat admin buat aktifin lagi!"
+    "message": "Lisensi vW Digital POS kamu lagi di-hold nih. Gas chat admin buat aktifin lagi!"
   },
   "klien-02": {
     "clientName": "Outlet Klien 02",
-    "status": "active",
+    "status": "suspended",
     "expiresAt": "2027-01-29",
     "graceDays": 3,
     "vw-admin": "6281244207788",
