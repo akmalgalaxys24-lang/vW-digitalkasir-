@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perpanjangan Lisensi - vW Digital POS (Klien 01)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #111827; color: #f9fafb; padding: 16px; margin: 0; }
+    .card { max-width: 460px; margin: 0 auto; background: #1f2937; border-radius: 12px; padding: 20px; border: 1px solid #374151; }
+    h2 { margin-top: 0; font-size: 20px; }
+    label { display: block; margin-top: 12px; margin-bottom: 6px; font-size: 14px; color: #d1d5db; }
+    select, button { width: 100%; padding: 12px; border-radius: 8px; font-size: 15px; border: none; box-sizing: border-box; }
+    select { background: #374151; color: #fff; }
+    .promo-banner { background: #172554; border: 1px solid #3b82f6; color: #dbeafe; padding: 12px; border-radius: 8px; margin-top: 12px; font-size: 13px; line-height: 1.5; }
+    .badge-diskon { display: inline-block; background: #f59e0b; color: #111827; font-weight: bold; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+    .harga-coret { text-decoration: line-through; color: #9ca3af; font-size: 13px; margin-right: 6px; }
+    .harga-diskon { color: #34d399; font-weight: bold; font-size: 15px; }
+    .box { background: #111827; padding: 14px; border-radius: 8px; margin-top: 14px; border: 1px solid #374151; font-size: 14px; line-height: 1.65; }
+    .btn-primary { background: #10b981; color: #06281e; font-weight: bold; margin-top: 16px; cursor: pointer; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-msg { margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 14px; display: none; }
+    .ok { background: #064e3b; color: #a7f3d0; display: block; }
+    .err { background: #7f1d1d; color: #fecaca; display: block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Perpanjangan vW Digital POS</h2>
+    <p style="color:#9ca3af; font-size:13px; margin-top:4px;">ID Klien: <strong id="clientIdLabel">klien-01</strong></p>
+
+    <div class="promo-banner">
+      <strong>Promo Paket 1 Tahun (12 Bulan)</strong>
+      <span class="badge-diskon">DISKON ~10%</span><br>
+      <span class="harga-coret">Rp 2.388.000</span>
+      <span class="harga-diskon">Rp 2.149.000</span>
+      <div style="color:#93c5fd; font-size:12px; margin-top:2px;">Hemat Rp 239.000 dibanding bayar bulanan</div>
+    </div>
+
+    <label for="paketSelect">Pilih Durasi Perpanjangan</label>
+    <select id="paketSelect" onchange="updateInfo()">
+      <option value="1|199000">1 Bulan — Rp 199.000</option>
+      <option value="2|399000">2 Bulan — Rp 399.000</option>
+      <option value="5|999999">5 Bulan — Rp 999.999</option>
+      <option value="12|2149000">1 Tahun (12 Bulan) — Diskon Rp 2.149.000 (Harga Normal Rp 2.388.000)</option>
+    </select>
+
+    <label for="metodeSelect">Pilih Tujuan Transfer</label>
+    <select id="metodeSelect" onchange="updateInfo()">
+      <option value="transfer_seabank">Transfer Bank — SeaBank</option>
+      <option value="ewallet_dana">E-Wallet — DANA</option>
+    </select>
+
+    <div class="box" id="detailBayar"></div>
+
+    <button class="btn-primary" id="btnKonfirmasi" onclick="kirimPermintaan()">Saya Sudah Bayar</button>
+    <div id="statusMsg" class="status-msg"></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://hwwwxytadrjhgwmukbes.supabase.co";
+    const SUPABASE_ANON_KEY = "MASUKKAN_ANON_KEY_KAMU_DI_SINI";
+    const CLIENT_ID = "klien-01";
+
+    const PAKET_META = {
+      1: { label: "1 Bulan", normal: null, diskon: false },
+      2: { label: "2 Bulan", normal: null, diskon: false },
+      5: { label: "5 Bulan", normal: null, diskon: false },
+      12: { label: "1 Tahun (12 Bulan)", normal: 2388000, diskon: true }
+    };
+
+    const REKENING_INFO = {
+      transfer_seabank: {
+        label: "Bank SeaBank",
+        nomor: "901958896812",
+        an: "Muh Akmal"
+      },
+      ewallet_dana: {
+        label: "E-Wallet DANA",
+        nomor: "0812 4420 7788",
+        an: "Muh Akmal"
+      }
+    };
+
+    let currentOrderId = buatOrderId();
+
+    function buatOrderId() {
+      const now = new Date();
+      const tgl = now.toISOString().slice(0, 10).replace(/-/g, "");
+      const acak = Math.floor(1000 + Math.random() * 9000);
+      return `INV-${tgl}-${CLIENT_ID.toUpperCase()}-${acak}`;
+    }
+
+    function formatRupiah(angka) {
+      return "Rp " + Number(angka).toLocaleString("id-ID");
+    }
+
+    function getPaketDipilih() {
+      const [months, amount] = document.getElementById("paketSelect").value.split("|");
+      return { months: Number(months), amount: Number(amount) };
+    }
+
+    function updateInfo() {
+      const paket = getPaketDipilih();
+      const meta = PAKET_META[paket.months] || { label: `${paket.months} Bulan`, normal: null, diskon: false };
+      const metode = document.getElementById("metodeSelect").value;
+      const rek = REKENING_INFO[metode];
+
+      let nominalHtml = `<strong>${formatRupiah(paket.amount)}</strong>`;
+      if (meta.diskon && meta.normal) {
+        nominalHtml = `
+          <span class="harga-coret">${formatRupiah(meta.normal)}</span>
+          <span class="harga-diskon">${formatRupiah(paket.amount)}</span>
+          <span class="badge-diskon">DISKON</span>
+        `;
+      }
+
+      document.getElementById("detailBayar").innerHTML = `
+        <div><strong>Paket:</strong> ${meta.label}</div>
+        <div><strong>Tujuan:</strong> ${rek.label}</div>
+        <div><strong>No. Rekening / HP:</strong> ${rek.nomor}</div>
+        <div><strong>Atas Nama:</strong> ${rek.an}</div>
+        <div><strong>Nominal Transfer:</strong> ${nominalHtml}</div>
+        <div><strong>Kode Order ID:</strong> ${currentOrderId}</div>
+      `;
+    }
+
+    async function kirimPermintaan() {
+      const btn = document.getElementById("btnKonfirmasi");
+      const msg = document.getElementById("statusMsg");
+      const paket = getPaketDipilih();
+      const metode = document.getElementById("metodeSelect").value;
+
+      btn.disabled = true;
+      btn.textContent = "Mengirim...";
+      msg.className = "status-msg";
+      msg.style.display = "none";
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/renewal_requests`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({
+            order_id: currentOrderId,
+            client_id: CLIENT_ID,
+            months: paket.months,
+            amount: paket.amount,
+            payment_method: metode,
+            status: "pending"
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || "Gagal mengirim permintaan");
+        }
+
+        msg.className = "status-msg ok";
+        msg.innerHTML = `Permintaan terkirim (<strong>pending</strong>).<br>Order ID: <strong>${currentOrderId}</strong>.<br>Silakan tunggu konfirmasi admin setelah transfer masuk.`;
+        currentOrderId = buatOrderId();
+        updateInfo();
+      } catch (err) {
+        msg.className = "status-msg err";
+        msg.textContent = "Gagal kirim: " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Saya Sudah Bayar";
+      }
+    }
+
+    updateInfo();
+  </script>
+</body>
+</html>
