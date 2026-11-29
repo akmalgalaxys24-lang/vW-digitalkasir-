@@ -512,6 +512,14 @@
           <div class="d-right"><span class="d-val" id="lastMonthsVal">-</span></div>
         </div>
         <div class="d-row">
+          <span class="d-label">Total Akumulasi</span>
+          <div class="d-right"><span class="d-val" id="totalMonthsVal">-</span></div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">Estimasi Aktif s/d</span>
+          <div class="d-right"><span class="d-val" id="expiryDateVal">-</span></div>
+        </div>
+        <div class="d-row">
           <span class="d-label">Status</span>
           <div class="d-right"><span class="badge-status" id="lastStatusVal">-</span></div>
         </div>
@@ -563,6 +571,16 @@
 
     function formatRupiah(num) {
       return "Rp " + Number(num).toLocaleString("id-ID");
+    }
+
+    function tambahBulan(tanggalAwal, jumlahBulan) {
+      const d = new Date(tanggalAwal);
+      d.setMonth(d.getMonth() + Number(jumlahBulan || 0));
+      return d.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
     }
 
     function getPaket() {
@@ -684,13 +702,15 @@
       const notif = document.getElementById("notifPenambahan");
       const orderEl = document.getElementById("lastOrderVal");
       const monthsEl = document.getElementById("lastMonthsVal");
+      const totalMonthsEl = document.getElementById("totalMonthsVal");
+      const expiryEl = document.getElementById("expiryDateVal");
       const statusEl = document.getElementById("lastStatusVal");
 
       btn.disabled = true;
       btn.textContent = "Mengecek...";
 
       try {
-        const url = `${SUPABASE_URL}/rest/v1/renewal_requests?client_id=eq.${encodeURIComponent(CLIENT_ID)}&order=created_at.desc&limit=1`;
+        const url = `${SUPABASE_URL}/rest/v1/renewal_requests?client_id=eq.${encodeURIComponent(CLIENT_ID)}&order=created_at.desc`;
         const res = await fetch(url, {
           headers: {
             "apikey": SUPABASE_ANON_KEY,
@@ -704,21 +724,36 @@
         if (!rows.length) {
           notif.className = "notif-box";
           notif.textContent = "Belum ada data perpanjangan.";
+          totalMonthsEl.textContent = "0 Bulan";
+          expiryEl.textContent = "-";
           return;
         }
 
         const latest = rows[0];
+        const approvedRows = rows.filter(r => String(r.status || "").toLowerCase() === "approved");
+        const totalApprovedMonths = approvedRows.reduce((sum, r) => sum + Number(r.months || 0), 0);
+
         const statusLower = String(latest.status || "").toLowerCase();
         const durasiLabel = PAKET_INFO[latest.months]?.label || `${latest.months} Bulan`;
 
         orderEl.textContent = latest.order_id || "-";
         monthsEl.textContent = `+${durasiLabel}`;
+        totalMonthsEl.textContent = `${totalApprovedMonths} Bulan`;
+
+        if (totalApprovedMonths > 0) {
+          const oldestApproved = approvedRows[approvedRows.length - 1];
+          const baseDate = oldestApproved.approved_at || oldestApproved.created_at || new Date().toISOString();
+          expiryEl.textContent = tambahBulan(baseDate, totalApprovedMonths);
+        } else {
+          expiryEl.textContent = "-";
+        }
+
         statusEl.textContent = latest.status || "pending";
         statusEl.className = "badge-status" + (statusLower === "approved" ? " approved" : "");
 
         if (statusLower === "approved") {
           notif.className = "notif-box approved";
-          notif.textContent = `Lisensi aktif (+${durasiLabel}).`;
+          notif.textContent = `Lisensi aktif (+${durasiLabel} • Total ${totalApprovedMonths} Bulan).`;
         } else {
           notif.className = "notif-box";
           notif.textContent = "Menunggu persetujuan admin.";
