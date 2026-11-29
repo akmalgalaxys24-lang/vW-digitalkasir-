@@ -22,7 +22,7 @@
 
     body {
       margin: 0;
-      padding: 22px 16px 44px;
+      padding: 22px 16px 48px;
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       color: var(--text);
@@ -35,6 +35,9 @@
     .container {
       max-width: 446px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .card {
@@ -84,15 +87,21 @@
       border-radius: 999px;
     }
 
-    .client-pill strong {
-      color: var(--text);
-    }
+    .client-pill strong { color: var(--text); }
 
     h1 {
       margin: 0;
       font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
       color: var(--text);
     }
 
@@ -162,9 +171,7 @@
       color: #92400e;
     }
 
-    .section {
-      margin-top: 16px;
-    }
+    .section { margin-top: 16px; }
 
     .section-label {
       display: block;
@@ -273,9 +280,7 @@
       font-size: 13px;
     }
 
-    .d-label {
-      color: var(--muted);
-    }
+    .d-label { color: var(--muted); }
 
     .d-right {
       display: flex;
@@ -336,18 +341,9 @@
       transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .btn-pay:hover:not(:disabled) {
-      filter: brightness(1.05);
-    }
-
-    .btn-pay:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-
-    .btn-pay:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .btn-pay:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-pay:active:not(:disabled) { transform: scale(0.99); }
+    .btn-pay:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .notice {
       margin-top: 14px;
@@ -370,6 +366,59 @@
       background: #fef2f2;
       border: 1px solid #fca5a5;
       color: #991b1b;
+    }
+
+    .status-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-check {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-check:active { background: #ecfdf5; border-color: var(--emerald); }
+
+    .notif-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .notif-box.approved {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .badge-status {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-status.approved {
+      background: #d1fae5;
+      color: #047857;
     }
   </style>
 </head>
@@ -436,6 +485,35 @@
 
       <button type="button" class="btn-pay" id="btnKonfirmasi" onclick="kirimPermintaan()">Saya Sudah Bayar</button>
       <div id="statusMsg" class="notice"></div>
+    </div>
+
+    <div class="card">
+      <div class="status-head">
+        <div>
+          <h2>Status & Penambahan Waktu</h2>
+          <p class="desc" style="margin-top:2px;">Pantau status approval & perpanjangan durasi.</p>
+        </div>
+        <button type="button" class="btn-check" id="btnCekStatus" onclick="cekStatusPerpanjangan()">Cek Status</button>
+      </div>
+
+      <div id="notifPenambahan" class="notif-box">
+        Belum ada riwayat permintaan perpanjangan untuk <strong>klien-01</strong>.
+      </div>
+
+      <div class="detail-box" style="margin-top:0;" id="statusDetailBox">
+        <div class="d-row">
+          <span class="d-label">Order Terakhir</span>
+          <div class="d-right"><span class="d-val" id="lastOrderVal">-</span></div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">Durasi Paket</span>
+          <div class="d-right"><span class="d-val" id="lastMonthsVal">-</span></div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">Status</span>
+          <div class="d-right"><span class="badge-status" id="lastStatusVal">-</span></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -589,6 +667,7 @@
         msg.innerHTML = `Permintaan tercatat (<strong>pending</strong>).<br>Order ID: <strong>${currentOrderId}</strong>.<br>Menunggu verifikasi transfer masuk.`;
         currentOrderId = buatOrderId();
         renderDetail();
+        await cekStatusPerpanjangan();
       } catch (err) {
         msg.className = "notice notice-err";
         msg.textContent = "Gagal kirim: " + err.message;
@@ -598,7 +677,61 @@
       }
     }
 
+    async function cekStatusPerpanjangan() {
+      const btn = document.getElementById("btnCekStatus");
+      const notif = document.getElementById("notifPenambahan");
+      const orderEl = document.getElementById("lastOrderVal");
+      const monthsEl = document.getElementById("lastMonthsVal");
+      const statusEl = document.getElementById("lastStatusVal");
+
+      btn.disabled = true;
+      btn.textContent = "Mengecek...";
+
+      try {
+        const url = `${SUPABASE_URL}/rest/v1/renewal_requests?client_id=eq.${encodeURIComponent(CLIENT_ID)}&order=created_at.desc&limit=1`;
+        const res = await fetch(url, {
+          headers: {
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+
+        if (!res.ok) throw new Error(await res.text());
+        const rows = await res.json();
+
+        if (!rows.length) {
+          notif.className = "notif-box";
+          notif.innerHTML = `Belum ada permintaan perpanjangan untuk <strong>${CLIENT_ID}</strong>.`;
+          return;
+        }
+
+        const latest = rows[0];
+        const statusLower = String(latest.status || "").toLowerCase();
+        const durasiLabel = PAKET_INFO[latest.months]?.label || `${latest.months} Bulan`;
+
+        orderEl.textContent = latest.order_id || "-";
+        monthsEl.textContent = `+${durasiLabel}`;
+        statusEl.textContent = latest.status || "pending";
+        statusEl.className = "badge-status" + (statusLower === "approved" ? " approved" : "");
+
+        if (statusLower === "approved") {
+          notif.className = "notif-box approved";
+          notif.innerHTML = `<strong>Lisensi diperpanjang (+${durasiLabel})!</strong><br>Permintaan <strong>${latest.order_id}</strong> sudah di-approve dan waktu aktif akun ditambahkan.`;
+        } else {
+          notif.className = "notif-box";
+          notif.innerHTML = `<strong>Menunggu Approval Admin</strong><br>Permintaan <strong>${latest.order_id}</strong> (+${durasiLabel}) masih berstatus <strong>${latest.status}</strong>.`;
+        }
+      } catch (err) {
+        notif.className = "notif-box";
+        notif.innerHTML = `Gagal memuat status: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Cek Status";
+      }
+    }
+
     renderDetail();
+    cekStatusPerpanjangan();
   </script>
 </body>
 </html>
