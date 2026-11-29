@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perpanjangan Lisensi — vW Digital Pos</title>
+  <style>
+    :root {
+      --bone-1: #f5f2eb;
+      --bone-2: #eae4d7;
+      --card: #ffffff;
+      --surface: #faf8f4;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-active: #059669;
+      --text: #0f172a;
+      --muted: #64748b;
+      --emerald: #059669;
+      --emerald-bright: #10b981;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 22px 16px 48px;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -5%, rgba(255, 255, 255, 0.92), transparent 72%),
+        linear-gradient(180deg, var(--bone-1) 0%, var(--bone-2) 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 446px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow:
+        0 18px 42px rgba(15, 23, 42, 0.08),
+        0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+    }
+
+    .client-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .client-pill strong { color: var(--text); }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .desc {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .promo-card {
+      margin-top: 16px;
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .promo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .promo-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    .disc-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .promo-prices {
+      margin-top: 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-old {
+      text-decoration: line-through;
+      color: #9a3412;
+      opacity: 0.65;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .price-new {
+      font-size: 17px;
+      font-weight: 800;
+      color: #047857;
+      letter-spacing: -0.015em;
+    }
+
+    .promo-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: #92400e;
+    }
+
+    .section { margin-top: 16px; }
+
+    .section-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .method-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      min-height: 64px;
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .method-btn.active {
+      border-color: var(--border-active);
+      background: #f0fdf4;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16);
+    }
+
+    .method-caption {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-logo-svg {
+      display: block;
+      height: 24px;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .detail-box {
+      margin-top: 16px;
+      padding: 15px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 11px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .verified-pill {
+      font-size: 10.5px;
+      color: #047857;
+      background: #d1fae5;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .d-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 13px;
+    }
+
+    .d-label { color: var(--muted); }
+
+    .d-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: right;
+    }
+
+    .d-val {
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .d-val-green {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #047857;
+    }
+
+    .d-val-strike {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-btn:active {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .btn-pay {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(5, 150, 105, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-pay:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-pay:active:not(:disabled) { transform: scale(0.99); }
+    .btn-pay:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .notice {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .notice-ok {
+      display: block;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .notice-err {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    .status-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-check {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-check:active { background: #ecfdf5; border-color: var(--emerald); }
+
+    .notif-box {
+      padding: 11px 13px;
+      border-radius: 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .notif-box.approved {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .badge-status {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-status.approved {
+      background: #d1fae5;
+      color: #047857;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header-top">
+        <span class="brand-badge"><span class="dot-live"></span> vW Digital Pos</span>
+        <span class="client-pill">ID: <strong id="clientIdLabel">klien-02</strong></span>
+      </div>
+
+      <h1>Perpanjangan Lisensi</h1>
+      <p class="desc">Pilih paket & metode transfer resmi untuk perpanjangan akun.</p>
+
+      <div class="promo-card">
+        <div class="promo-top">
+          <span class="promo-title">Paket 1 Tahun (12 Bulan)</span>
+          <span class="disc-tag">DISKON ~10%</span>
+        </div>
+        <div class="promo-prices">
+          <span class="price-old">Rp 2.388.000</span>
+          <span class="price-new">Rp 2.149.000</span>
+        </div>
+        <div class="promo-sub">Lebih hemat Rp 239.000 dibanding tarif normal</div>
+      </div>
+
+      <div class="section">
+        <label class="section-label" for="paketSelect">Durasi Paket</label>
+        <select id="paketSelect" onchange="renderDetail()">
+          <option value="1|199000">1 Bulan — Rp 199.000</option>
+          <option value="2|399000">2 Bulan — Rp 399.000</option>
+          <option value="5|999999">5 Bulan — Rp 999.999</option>
+          <option value="12|2149000">1 Tahun (12 Bulan) — Diskon Rp 2.149.000</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <span class="section-label">Tujuan Transfer</span>
+        <div class="method-grid">
+          <button type="button" class="method-btn active" id="btnSeaBank" onclick="pilihMetode('transfer_seabank')">
+            <svg class="brand-logo-svg" viewBox="0 0 132 34" fill="none" aria-label="SeaBank">
+              <circle cx="17" cy="15" r="12.5" stroke="#f05a1a" stroke-width="2.2"/>
+              <circle cx="17" cy="15" r="9.6" fill="#f05a1a"/>
+              <text x="17" y="19.5" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="13">S</text>
+              <path d="M5 28.5C9.5 25.5 14 25.5 17 27.5C20 29.5 24.5 29.5 29 27" stroke="#1b75bc" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8.5 31.8C12 30 15 30 17.5 31.3C20 32.6 23.5 32.5 26.5 31" stroke="#1b75bc" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="35" y="22.5" fill="#f05a1a" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" letter-spacing="-0.4">SeaBank</text>
+            </svg>
+            <span class="method-caption">Transfer Bank</span>
+          </button>
+
+          <button type="button" class="method-btn" id="btnDana" onclick="pilihMetode('ewallet_dana')">
+            <svg class="brand-logo-svg" viewBox="0 0 116 32" fill="none" aria-label="DANA">
+              <circle cx="16" cy="16" r="13.5" fill="#108ee9"/>
+              <path d="M8.5 12.2C11.2 10.6 14 11.4 16.5 12.2C19 13 21.5 12.6 23.5 11.5V19.6C21.5 20.7 19 21.1 16.5 20.3C14 19.5 11.2 18.7 8.5 20.3V12.2Z" fill="#ffffff"/>
+              <text x="35" y="22.5" fill="#108ee9" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="19" letter-spacing="1.2">DANA</text>
+            </svg>
+            <span class="method-caption">E-Wallet</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-box" id="detailBox"></div>
+
+      <button type="button" class="btn-pay" id="btnKonfirmasi" onclick="kirimPermintaan()">Saya Sudah Bayar</button>
+      <div id="statusMsg" class="notice"></div>
+    </div>
+
+    <div class="card">
+      <div class="status-head">
+        <div>
+          <h2>Status & Penambahan Waktu</h2>
+          <p class="desc" style="margin-top:2px;">Cek status perpanjangan lisensi.</p>
+        </div>
+        <button type="button" class="btn-check" id="btnCekStatus" onclick="cekStatusPerpanjangan()">Cek Status</button>
+      </div>
+
+      <div id="notifPenambahan" class="notif-box">
+        Belum ada data perpanjangan.
+      </div>
+
+      <div class="detail-box" style="margin-top:0;" id="statusDetailBox">
+        <div class="d-row">
+          <span class="d-label">Order Terakhir</span>
+          <div class="d-right"><span class="d-val" id="lastOrderVal">-</span></div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">Durasi Paket</span>
+          <div class="d-right"><span class="d-val" id="lastMonthsVal">-</span></div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">Total Akumulasi</span>
+          <div class="d-right"><span class="d-val" id="totalMonthsVal">-</span></div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">Estimasi Aktif s/d</span>
+          <div class="d-right"><span class="d-val" id="expiryDateVal">-</span></div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">Status</span>
+          <div class="d-right"><span class="badge-status" id="lastStatusVal">-</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://hwwwxytadrjhgwmukbes.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Sl5jnrQ9hecAOo6ouNLuCg_zlCJ3AbH";
+    const CLIENT_ID = "klien-02";
+
+    let selectedMethod = "transfer_seabank";
+
+    const PAKET_INFO = {
+      1: { label: "1 Bulan", normal: null, diskon: false },
+      2: { label: "2 Bulan", normal: null, diskon: false },
+      5: { label: "5 Bulan", normal: null, diskon: false },
+      12: { label: "1 Tahun (12 Bulan)", normal: 2388000, diskon: true }
+    };
+
+    const METODE_INFO = {
+      transfer_seabank: {
+        name: "SeaBank",
+        subtitle: "Transfer Bank Resmi",
+        logoSvg: `<svg style="height:24px;width:auto;" viewBox="0 0 132 34" fill="none" aria-label="SeaBank"><circle cx="17" cy="15" r="12.5" stroke="#f05a1a" stroke-width="2.2"/><circle cx="17" cy="15" r="9.6" fill="#f05a1a"/><text x="17" y="19.5" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="13">S</text><path d="M5 28.5C9.5 25.5 14 25.5 17 27.5C20 29.5 24.5 29.5 29 27" stroke="#1b75bc" stroke-width="2.5" stroke-linecap="round"/><path d="M8.5 31.8C12 30 15 30 17.5 31.3C20 32.6 23.5 32.5 26.5 31" stroke="#1b75bc" stroke-width="2.2" stroke-linecap="round"/><text x="35" y="22.5" fill="#f05a1a" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" letter-spacing="-0.4">SeaBank</text></svg>`,
+        number: "901958896812",
+        numberLabel: "No. Rekening",
+        holder: "Muh Akmal"
+      },
+      ewallet_dana: {
+        name: "DANA",
+        subtitle: "Transfer E-Wallet Resmi",
+        logoSvg: `<svg style="height:24px;width:auto;" viewBox="0 0 116 32" fill="none" aria-label="DANA"><circle cx="16" cy="16" r="13.5" fill="#108ee9"/><path d="M8.5 12.2C11.2 10.6 14 11.4 16.5 12.2C19 13 21.5 12.6 23.5 11.5V19.6C21.5 20.7 19 21.1 16.5 20.3C14 19.5 11.2 18.7 8.5 20.3V12.2Z" fill="#ffffff"/><text x="35" y="22.5" fill="#108ee9" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="19" letter-spacing="1.2">DANA</text></svg>`,
+        number: "0812 4420 7788",
+        numberLabel: "No. DANA",
+        holder: "Muh Akmal"
+      }
+    };
+
+    let currentOrderId = buatOrderId();
+
+    function buatOrderId() {
+      const now = new Date();
+      const tgl = now.toISOString().slice(0, 10).replace(/-/g, "");
+      const acak = Math.floor(1000 + Math.random() * 9000);
+      return `INV-${tgl}-${CLIENT_ID.toUpperCase()}-${acak}`;
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num).toLocaleString("id-ID");
+    }
+
+    function tambahBulan(tanggalAwal, jumlahBulan) {
+      const d = new Date(tanggalAwal);
+      d.setMonth(d.getMonth() + Number(jumlahBulan || 0));
+      return d.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function getPaket() {
+      const [months, amount] = document.getElementById("paketSelect").value.split("|");
+      return { months: Number(months), amount: Number(amount) };
+    }
+
+    function pilihMetode(metode) {
+      selectedMethod = metode;
+      document.getElementById("btnSeaBank").classList.toggle("active", metode === "transfer_seabank");
+      document.getElementById("btnDana").classList.toggle("active", metode === "ewallet_dana");
+      renderDetail();
+    }
+
+    function salinTeks(teks, btnEl) {
+      navigator.clipboard?.writeText(teks).catch(() => {});
+      const labelAwal = btnEl.textContent;
+      btnEl.textContent = "Tersalin";
+      setTimeout(() => { btnEl.textContent = labelAwal; }, 1200);
+    }
+
+    function renderDetail() {
+      const paket = getPaket();
+      const meta = PAKET_INFO[paket.months] || { label: `${paket.months} Bulan`, normal: null, diskon: false };
+      const rek = METODE_INFO[selectedMethod];
+
+      const nominalHtml = meta.diskon && meta.normal
+        ? `<span class="d-val-strike">${formatRupiah(meta.normal)}</span> <span class="d-val-green">${formatRupiah(paket.amount)}</span>`
+        : `<span class="d-val-green">${formatRupiah(paket.amount)}</span>`;
+
+      document.getElementById("detailBox").innerHTML = `
+        <div class="detail-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            ${rek.logoSvg}
+            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">${rek.subtitle}</span>
+          </div>
+          <span class="verified-pill">VERIFIED</span>
+        </div>
+
+        <div class="d-row">
+          <span class="d-label">Paket</span>
+          <div class="d-right"><span class="d-val">${meta.label}</span></div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">${rek.numberLabel}</span>
+          <div class="d-right">
+            <span class="d-val">${rek.number}</span>
+            <button type="button" class="copy-btn" onclick="salinTeks('${rek.number.replace(/\s+/g, '')}', this)">Salin</button>
+          </div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">Atas Nama</span>
+          <div class="d-right"><span class="d-val">${rek.holder}</span></div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">Nominal</span>
+          <div class="d-right">
+            ${nominalHtml}
+            <button type="button" class="copy-btn" onclick="salinTeks('${paket.amount}', this)">Salin</button>
+          </div>
+        </div>
+        <div class="d-row">
+          <span class="d-label">Order ID</span>
+          <div class="d-right"><span class="d-val">${currentOrderId}</span></div>
+        </div>
+      `;
+    }
+
+    async function kirimPermintaan() {
+      const btn = document.getElementById("btnKonfirmasi");
+      const msg = document.getElementById("statusMsg");
+      const paket = getPaket();
+
+      btn.disabled = true;
+      btn.textContent = "Mengirim...";
+      msg.className = "notice";
+      msg.style.display = "none";
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/renewal_requests`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({
+            order_id: currentOrderId,
+            client_id: CLIENT_ID,
+            months: paket.months,
+            amount: paket.amount,
+            payment_method: selectedMethod,
+            status: "pending"
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || "Gagal mengirim permintaan");
+        }
+
+        msg.className = "notice notice-ok";
+        msg.innerHTML = `Permintaan tercatat (<strong>pending</strong>).<br>Order ID: <strong>${currentOrderId}</strong>.`;
+        currentOrderId = buatOrderId();
+        renderDetail();
+        await cekStatusPerpanjangan();
+      } catch (err) {
+        msg.className = "notice notice-err";
+        msg.textContent = "Gagal kirim: " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Saya Sudah Bayar";
+      }
+    }
+
+    async function cekStatusPerpanjangan() {
+      const btn = document.getElementById("btnCekStatus");
+      const notif = document.getElementById("notifPenambahan");
+      const orderEl = document.getElementById("lastOrderVal");
+      const monthsEl = document.getElementById("lastMonthsVal");
+      const totalMonthsEl = document.getElementById("totalMonthsVal");
+      const expiryEl = document.getElementById("expiryDateVal");
+      const statusEl = document.getElementById("lastStatusVal");
+
+      btn.disabled = true;
+      btn.textContent = "Mengecek...";
+
+      try {
+        const url = `${SUPABASE_URL}/rest/v1/renewal_requests?client_id=eq.${encodeURIComponent(CLIENT_ID)}&order=created_at.desc`;
+        const res = await fetch(url, {
+          headers: {
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+
+        if (!res.ok) throw new Error("Gagal cek status");
+        const rows = await res.json();
+
+        if (!rows.length) {
+          notif.className = "notif-box";
+          notif.textContent = "Belum ada data perpanjangan.";
+          totalMonthsEl.textContent = "0 Bulan";
+          expiryEl.textContent = "-";
+          return;
+        }
+
+        const latest = rows[0];
+        const approvedRows = rows.filter(r => String(r.status || "").toLowerCase() === "approved");
+        const totalApprovedMonths = approvedRows.reduce((sum, r) => sum + Number(r.months || 0), 0);
+
+        const statusLower = String(latest.status || "").toLowerCase();
+        const durasiLabel = PAKET_INFO[latest.months]?.label || `${latest.months} Bulan`;
+
+        orderEl.textContent = latest.order_id || "-";
+        monthsEl.textContent = `+${durasiLabel}`;
+        totalMonthsEl.textContent = `${totalApprovedMonths} Bulan`;
+
+        if (totalApprovedMonths > 0) {
+          const oldestApproved = approvedRows[approvedRows.length - 1];
+          const baseDate = oldestApproved.approved_at || oldestApproved.created_at || new Date().toISOString();
+          expiryEl.textContent = tambahBulan(baseDate, totalApprovedMonths);
+        } else {
+          expiryEl.textContent = "-";
+        }
+
+        statusEl.textContent = latest.status || "pending";
+        statusEl.className = "badge-status" + (statusLower === "approved" ? " approved" : "");
+
+        if (statusLower === "approved") {
+          notif.className = "notif-box approved";
+          notif.textContent = `Lisensi aktif (+${durasiLabel} • Total ${totalApprovedMonths} Bulan).`;
+        } else {
+          notif.className = "notif-box";
+          notif.textContent = "Menunggu persetujuan admin.";
+        }
+      } catch (err) {
+        notif.className = "notif-box";
+        notif.textContent = "Cek API key Supabase terlebih dahulu.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Cek Status";
+      }
+    }
+
+    renderDetail();
+    cekStatusPerpanjangan();
+  </script>
+</body>
+</html>
