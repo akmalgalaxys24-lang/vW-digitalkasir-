@@ -313,7 +313,10 @@
           }
         });
 
-        if (!res.ok) throw new Error("Gagal memuat data");
+        if (!res.ok) {
+          const detail = await res.text();
+          throw new Error(`HTTP ${res.status}: ${detail || "Gagal memuat data"}`);
+        }
         const rows = await res.json();
 
         if (!rows.length) {
@@ -337,7 +340,7 @@
           </div>
         `).join("");
       } catch (err) {
-        container.innerHTML = `<div class="empty">Cek API key Supabase terlebih dahulu.</div>`;
+        container.innerHTML = `<div class="empty">Gagal memuat data: ${err.message}</div>`;
       }
     }
 
@@ -347,21 +350,24 @@
       btn.textContent = "Memproses...";
 
       try {
-        const whRes = await fetch(WEBHOOK_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-webhook-secret": WEBHOOK_SECRET
-          },
-          body: JSON.stringify({
-            client_id: clientId,
-            months: Number(months),
-            order_id: orderId
-          })
-        });
+        const hasWebhook = WEBHOOK_URL && !WEBHOOK_URL.includes("MASUKKAN_URL_WEBHOOK");
+        if (hasWebhook) {
+          const whRes = await fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-webhook-secret": WEBHOOK_SECRET
+            },
+            body: JSON.stringify({
+              client_id: clientId,
+              months: Number(months),
+              order_id: orderId
+            })
+          });
 
-        if (!whRes.ok) {
-          throw new Error("Webhook gagal");
+          if (!whRes.ok) {
+            throw new Error("Webhook gagal");
+          }
         }
 
         const updRes = await fetch(`${SUPABASE_URL}/rest/v1/renewal_requests?id=eq.${encodeURIComponent(rowId)}`, {
