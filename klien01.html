@@ -6,19 +6,19 @@
   <title>Perpanjangan Lisensi — vW Digital Pos</title>
   <style>
     :root {
-      --bg: #070a10;
-      --surface: rgba(17, 24, 39, 0.88);
-      --surface-2: rgba(10, 15, 26, 0.92);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-glow: rgba(16, 185, 129, 0.42);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --emerald: #10b981;
-      --emerald-bright: #34d399;
-      --gold: #f59e0b;
-      --gold-soft: #fcd34d;
-      --seabank: #f97316;
-      --dana: #0ea5e9;
+      --bg-bone: #f4f1ea;
+      --bg-bone-2: #ebe6dc;
+      --card: #ffffff;
+      --card-soft: #faf8f4;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-active: #059669;
+      --text: #0f172a;
+      --muted: #64748b;
+      --emerald: #059669;
+      --emerald-bright: #10b981;
+      --gold-bg: #fffbeb;
+      --gold-border: #f59e0b;
+      --gold-text: #92400e;
     }
 
     * { box-sizing: border-box; }
@@ -30,9 +30,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.16), transparent 70%),
-        radial-gradient(ellipse 60% 35% at 90% 15%, rgba(14, 165, 233, 0.10), transparent 65%),
-        var(--bg);
+        radial-gradient(ellipse 85% 45% at 50% -8%, rgba(255, 255, 255, 0.9), transparent 70%),
+        linear-gradient(180deg, var(--bg-bone) 0%, var(--bg-bone-2) 100%);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -41,16 +40,14 @@
       margin: 0 auto;
     }
 
-    .glass-card {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 22px 20px;
       box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        0 18px 40px rgba(15, 23, 42, 0.08),
+        0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .header-top {
@@ -69,10 +66,9 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--emerald-bright);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
     }
 
     .dot-live {
@@ -80,27 +76,27 @@
       height: 7px;
       border-radius: 50%;
       background: var(--emerald-bright);
-      box-shadow: 0 0 8px var(--emerald-bright);
     }
 
     .client-pill {
       font-size: 12px;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--card-soft);
       border: 1px solid var(--border);
       padding: 5px 10px;
       border-radius: 999px;
     }
 
     .client-pill strong {
-      color: #e2e8f0;
+      color: var(--text);
     }
 
     h1 {
       margin: 0;
       font-size: 22px;
-      font-weight: 750;
+      font-weight: 800;
       letter-spacing: -0.025em;
+      color: var(--text);
     }
 
     .desc {
@@ -114,8 +110,8 @@
       margin-top: 16px;
       padding: 14px 15px;
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(16, 185, 129, 0.10));
-      border: 1px solid rgba(251, 191, 36, 0.28);
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
     .promo-top {
@@ -128,7 +124,7 @@
     .promo-title {
       font-size: 13px;
       font-weight: 700;
-      color: #fef3c7;
+      color: #78350f;
     }
 
     .disc-tag {
@@ -137,8 +133,8 @@
       letter-spacing: 0.04em;
       padding: 3px 9px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #1c1303;
+      background: #d97706;
+      color: #ffffff;
     }
 
     .promo-prices {
@@ -150,21 +146,23 @@
 
     .price-old {
       text-decoration: line-through;
-      color: var(--muted);
+      color: #9a3412;
+      opacity: 0.65;
       font-size: 13px;
+      font-weight: 600;
     }
 
     .price-new {
       font-size: 17px;
       font-weight: 800;
-      color: var(--emerald-bright);
+      color: #047857;
       letter-spacing: -0.015em;
     }
 
     .promo-sub {
       margin-top: 3px;
       font-size: 11.5px;
-      color: #cbd5e1;
+      color: #92400e;
     }
 
     .section {
@@ -173,7 +171,7 @@
 
     .section-label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -186,17 +184,17 @@
       padding: 13px 14px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--card-soft);
       color: var(--text);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     select:focus {
-      border-color: var(--border-glow);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
     }
 
     .method-grid {
@@ -212,7 +210,7 @@
       width: 100%;
       padding: 11px 12px;
       border-radius: 14px;
-      background: var(--surface-2);
+      background: var(--card-soft);
       border: 1px solid var(--border);
       color: var(--text);
       cursor: pointer;
@@ -221,33 +219,35 @@
     }
 
     .method-btn.active {
-      border-color: var(--border-glow);
-      background: rgba(16, 185, 129, 0.09);
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.28);
+      border-color: var(--border-active);
+      background: #ecfdf5;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16);
     }
 
-    .logo-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-weight: 800;
-      font-size: 13px;
+    }
+
+    .logo-icon svg {
+      width: 24px;
+      height: 24px;
+      display: block;
     }
 
     .logo-seabank {
-      background: linear-gradient(135deg, #ff7a2f, #ea580c);
-      color: #ffffff;
-      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.3);
+      background: linear-gradient(145deg, #ff7a2f, #e64a19);
+      box-shadow: 0 6px 14px rgba(230, 74, 25, 0.22);
     }
 
     .logo-dana {
-      background: linear-gradient(135deg, #1d9bf0, #0284c7);
-      color: #ffffff;
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3);
+      background: linear-gradient(145deg, #1ea1f2, #0277bd);
+      box-shadow: 0 6px 14px rgba(2, 119, 189, 0.22);
     }
 
     .method-text {
@@ -258,8 +258,8 @@
 
     .method-name {
       font-size: 13px;
-      font-weight: 700;
-      color: #f8fafc;
+      font-weight: 800;
+      color: var(--text);
     }
 
     .method-type {
@@ -272,7 +272,7 @@
       margin-top: 16px;
       padding: 15px;
       border-radius: 16px;
-      background: var(--surface-2);
+      background: var(--card-soft);
       border: 1px solid var(--border);
     }
 
@@ -282,15 +282,25 @@
       justify-content: space-between;
       padding-bottom: 11px;
       margin-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
     }
 
     .detail-brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .verified-pill {
+      font-size: 10.5px;
+      color: #047857;
+      background: #d1fae5;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 800;
     }
 
     .d-row {
@@ -314,38 +324,39 @@
     }
 
     .d-val {
-      font-weight: 650;
-      color: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
       word-break: break-word;
     }
 
     .d-val-green {
       font-weight: 800;
       font-size: 14.5px;
-      color: var(--emerald-bright);
+      color: #047857;
     }
 
     .d-val-strike {
       text-decoration: line-through;
       color: var(--muted);
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .copy-btn {
-      padding: 3px 8px;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06);
-      color: #cbd5e1;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: var(--text);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .copy-btn:active {
-      background: rgba(16, 185, 129, 0.25);
-      color: #a7f3d0;
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
     }
 
     .btn-pay {
@@ -354,18 +365,18 @@
       padding: 14px 16px;
       border: none;
       border-radius: 15px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #031d14;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
       font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.01em;
       cursor: pointer;
-      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.28);
+      box-shadow: 0 10px 22px rgba(5, 150, 105, 0.25);
       transition: transform 0.12s ease, filter 0.15s ease;
     }
 
     .btn-pay:hover:not(:disabled) {
-      filter: brightness(1.06);
+      filter: brightness(1.05);
     }
 
     .btn-pay:active:not(:disabled) {
@@ -388,22 +399,22 @@
 
     .notice-ok {
       display: block;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #a7f3d0;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
     }
 
     .notice-err {
       display: block;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      color: #fecaca;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="glass-card">
+    <div class="card">
       <div class="header-top">
         <span class="brand-badge"><span class="dot-live"></span> vW Digital Pos</span>
         <span class="client-pill">ID: <strong id="clientIdLabel">klien-01</strong></span>
@@ -438,7 +449,12 @@
         <span class="section-label">Tujuan Transfer</span>
         <div class="method-grid">
           <button type="button" class="method-btn active" id="btnSeaBank" onclick="pilihMetode('transfer_seabank')">
-            <span class="logo-box logo-seabank">S</span>
+            <span class="logo-icon logo-seabank" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 14.5C7.2 12.2 9.6 12.2 12 14.5C14.4 16.8 16.8 16.8 19 14.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M5 9.5C7.2 7.2 9.6 7.2 12 9.5C14.4 11.8 16.8 11.8 19 9.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </span>
             <span class="method-text">
               <span class="method-name">SeaBank</span>
               <span class="method-type">Transfer Bank</span>
@@ -446,7 +462,12 @@
           </button>
 
           <button type="button" class="method-btn" id="btnDana" onclick="pilihMetode('ewallet_dana')">
-            <span class="logo-box logo-dana">D</span>
+            <span class="logo-icon logo-dana" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="7.2" stroke="#ffffff" stroke-width="2.2"/>
+                <path d="M9.5 12.2L11.4 14.1L15 10" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
             <span class="method-text">
               <span class="method-name">DANA</span>
               <span class="method-type">E-Wallet</span>
@@ -481,7 +502,7 @@
         name: "SeaBank",
         subtitle: "Transfer Bank Resmi",
         logoClass: "logo-seabank",
-        logoText: "S",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 14.5C7.2 12.2 9.6 12.2 12 14.5C14.4 16.8 16.8 16.8 19 14.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M5 9.5C7.2 7.2 9.6 7.2 12 9.5C14.4 11.8 16.8 11.8 19 9.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>`,
         number: "901958896812",
         numberLabel: "No. Rekening",
         holder: "Muh Akmal"
@@ -490,7 +511,7 @@
         name: "DANA",
         subtitle: "Transfer E-Wallet Resmi",
         logoClass: "logo-dana",
-        logoText: "D",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.2" stroke="#ffffff" stroke-width="2.2"/><path d="M9.5 12.2L11.4 14.1L15 10" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
         number: "0812 4420 7788",
         numberLabel: "No. DANA",
         holder: "Muh Akmal"
@@ -541,13 +562,13 @@
       document.getElementById("detailBox").innerHTML = `
         <div class="detail-head">
           <div class="detail-brand">
-            <span class="logo-box ${rek.logoClass}" style="width:28px;height:28px;border-radius:8px;font-size:12px;">${rek.logoText}</span>
+            <span class="logo-icon ${rek.logoClass}" style="width:30px;height:30px;border-radius:9px;">${rek.svg}</span>
             <div>
               <div>${rek.name}</div>
               <div style="font-size:11px;color:var(--muted);font-weight:500;">${rek.subtitle}</div>
             </div>
           </div>
-          <span style="font-size:11px;color:var(--emerald-bright);font-weight:700;">VERIFIED</span>
+          <span class="verified-pill">VERIFIED</span>
         </div>
 
         <div class="d-row">
