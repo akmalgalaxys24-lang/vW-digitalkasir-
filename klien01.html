@@ -16,6 +16,7 @@
       --muted: #64748b;
       --emerald: #059669;
       --emerald-bright: #10b981;
+      --rose: #dc2626;
     }
 
     * { box-sizing: border-box; }
@@ -408,6 +409,12 @@
       color: #065f46;
     }
 
+    .notif-box.expired {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
     .badge-status {
       font-size: 11px;
       font-weight: 800;
@@ -421,6 +428,11 @@
     .badge-status.approved {
       background: #d1fae5;
       color: #047857;
+    }
+
+    .badge-status.expired {
+      background: #fee2e2;
+      color: #991b1b;
     }
   </style>
 </head>
@@ -520,7 +532,7 @@
           <div class="d-right"><span class="d-val" id="expiryDateVal">-</span></div>
         </div>
         <div class="d-row">
-          <span class="d-label">Status</span>
+          <span class="d-label">Status Lisensi</span>
           <div class="d-right"><span class="badge-status" id="lastStatusVal">-</span></div>
         </div>
       </div>
@@ -573,10 +585,14 @@
       return "Rp " + Number(num).toLocaleString("id-ID");
     }
 
-    function tambahBulan(tanggalAwal, jumlahBulan) {
+    function hitungTanggalExpiry(tanggalAwal, jumlahBulan) {
       const d = new Date(tanggalAwal);
       d.setMonth(d.getMonth() + Number(jumlahBulan || 0));
-      return d.toLocaleDateString("id-ID", {
+      return d;
+    }
+
+    function formatTanggal(dateObj) {
+      return dateObj.toLocaleDateString("id-ID", {
         day: "2-digit",
         month: "short",
         year: "numeric"
@@ -722,41 +738,47 @@
         const rows = await res.json();
 
         if (!rows.length) {
-          notif.className = "notif-box";
-          notif.textContent = "Belum ada data perpanjangan.";
+          notif.className = "notif-box expired";
+          notif.textContent = "Lisensi belum aktif. Silakan lakukan perpanjangan.";
           totalMonthsEl.textContent = "0 Bulan";
           expiryEl.textContent = "-";
+          statusEl.textContent = "EXPIRED";
+          statusEl.className = "badge-status expired";
           return;
         }
 
         const latest = rows[0];
         const approvedRows = rows.filter(r => String(r.status || "").toLowerCase() === "approved");
         const totalApprovedMonths = approvedRows.reduce((sum, r) => sum + Number(r.months || 0), 0);
-
-        const statusLower = String(latest.status || "").toLowerCase();
         const durasiLabel = PAKET_INFO[latest.months]?.label || `${latest.months} Bulan`;
 
         orderEl.textContent = latest.order_id || "-";
         monthsEl.textContent = `+${durasiLabel}`;
         totalMonthsEl.textContent = `${totalApprovedMonths} Bulan`;
 
+        let isLicenseActive = false;
         if (totalApprovedMonths > 0) {
           const oldestApproved = approvedRows[approvedRows.length - 1];
           const baseDate = oldestApproved.approved_at || oldestApproved.created_at || new Date().toISOString();
-          expiryEl.textContent = tambahBulan(baseDate, totalApprovedMonths);
+          const expiryDateObj = hitungTanggalExpiry(baseDate, totalApprovedMonths);
+          expiryEl.textContent = formatTanggal(expiryDateObj);
+          isLicenseActive = expiryDateObj.getTime() >= Date.now();
         } else {
           expiryEl.textContent = "-";
         }
 
-        statusEl.textContent = latest.status || "pending";
-        statusEl.className = "badge-status" + (statusLower === "approved" ? " approved" : "");
-
-        if (statusLower === "approved") {
+        if (isLicenseActive) {
+          statusEl.textContent = "ACTIVE";
+          statusEl.className = "badge-status approved";
           notif.className = "notif-box approved";
-          notif.textContent = `Lisensi aktif (+${durasiLabel} • Total ${totalApprovedMonths} Bulan).`;
+          notif.textContent = `Lisensi aktif (Total ${totalApprovedMonths} Bulan • s/d ${expiryEl.textContent}).`;
         } else {
-          notif.className = "notif-box";
-          notif.textContent = "Menunggu persetujuan admin.";
+          statusEl.textContent = String(latest.status || "").toLowerCase() === "pending" ? "PENDING" : "EXPIRED";
+          statusEl.className = "badge-status expired";
+          notif.className = "notif-box expired";
+          notif.textContent = statusEl.textContent === "PENDING"
+            ? "Perpanjangan sedang menunggu persetujuan admin."
+            : "Lisensi sudah berakhir / belum aktif. Perpanjang untuk mengaktifkan kasir.";
         }
       } catch (err) {
         notif.className = "notif-box";
