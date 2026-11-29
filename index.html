@@ -132,7 +132,7 @@
       font-size: 15px;
     }
 
-        .grid-menu {
+    .grid-menu {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
@@ -1495,178 +1495,180 @@
 
     renderAll();
     syncRemoteLicense();
-<script>
-(function () {
-  const SUPABASE_URL = "https://hwwwxytadrjhgwmukbes.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_Sl5jnrQ9hecAOo6ouNLuCg_zlCJ3AbH";
+  </script>
 
-  const params = new URLSearchParams(window.location.search);
-  const clientId = (params.get("client") || params.get("klien") || "klien-01").trim();
+  <script>
+  (function () {
+    const SUPABASE_URL = "https://hwwwxytadrjhgwmukbes.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_Sl5jnrQ9hecAOo6ouNLuCg_zlCJ3AbH";
 
-  function parseDateOnly(dateStr) {
-    if (!dateStr) return null;
-    const clean = String(dateStr).slice(0, 10);
-    const [y, m, d] = clean.split("-").map(Number);
-    if (!y || !m || !d) return null;
-    return new Date(y, m - 1, d);
-  }
+    const params = new URLSearchParams(window.location.search);
+    const clientId = (params.get("client") || params.get("klien") || "klien-01").trim();
 
-  function formatDateID(dateObj) {
-    return dateObj.toLocaleDateString("id-ID", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric"
-    });
-  }
-
-  function renderLockScreen(license, reasonText) {
-    const existing = document.getElementById("vw-license-lock");
-    if (existing) existing.remove();
-
-    const price = Number(license?.monthly_price || 50000).toLocaleString("id-ID");
-    const waNumber = String(license?.admin_wa || "6281244207788").replace(/\D/g, "");
-    const outletName = license?.client_name || clientId;
-    const expDateObj = parseDateOnly(license?.expires_at);
-    const expFormatted = expDateObj ? formatDateID(expDateObj) : "-";
-
-    const waText = encodeURIComponent(
-      `Halo Admin, saya mau perpanjang lisensi (+1 bulan) untuk outlet: ${outletName} (ID: ${clientId}). Tarif: Rp ${price}.`
-    );
-    const waUrl = `https://wa.me/${waNumber}?text=${waText}`;
-
-    const overlay = document.createElement("div");
-    overlay.id = "vw-license-lock";
-    overlay.style.cssText = `
-      position: fixed;
-      inset: 0;
-      z-index: 999999;
-      background: rgba(10, 14, 20, 0.96);
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      font-family: system-ui, -apple-system, sans-serif;
-    `;
-
-    overlay.innerHTML = `
-      <div style="
-        max-width: 420px;
-        width: 100%;
-        background: #141b24;
-        border: 1px solid #263241;
-        border-radius: 16px;
-        padding: 24px;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-      ">
-        <div style="font-size: 12px; color: #f87171; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 8px;">
-          LISENSI TERKUNCI
-        </div>
-        <h2 style="margin: 0 0 8px; font-size: 20px; color: #ffffff;">${outletName}</h2>
-        <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #cbd5e1;">
-          ${reasonText || license?.message || "Masa aktif lisensi sudah berakhir."}
-        </p>
-        <div style="background: #0d1218; border-radius: 10px; padding: 12px; margin-bottom: 18px; font-size: 13px; color: #94a3b8;">
-          <div>ID Klien: <strong style="color:#e2e8f0;">${clientId}</strong></div>
-          <div>Jatuh Tempo: <strong style="color:#e2e8f0;">${expFormatted}</strong></div>
-          <div>Perpanjangan (+1 Bulan): <strong style="color:#4ade80;">Rp ${price}</strong></div>
-        </div>
-        <a href="${waUrl}" target="_blank" rel="noopener" style="
-          display: block;
-          text-align: center;
-          background: #16a34a;
-          color: #ffffff;
-          text-decoration: none;
-          font-weight: 700;
-          padding: 12px 16px;
-          border-radius: 10px;
-          font-size: 14px;
-        ">
-          Perpanjang Lisensi (+1 Bulan) via WA
-        </a>
-        <button id="vw-recheck-license" type="button" style="
-          margin-top: 10px;
-          width: 100%;
-          background: transparent;
-          border: 1px solid #334155;
-          color: #cbd5e1;
-          padding: 10px 14px;
-          border-radius: 10px;
-          font-size: 13px;
-          cursor: pointer;
-        ">
-          Cek Ulang Status Lisensi
-        </button>
-      </div>
-    `;
-
-    document.body.appendChild(overlay);
-    document.getElementById("vw-recheck-license")?.addEventListener("click", checkLicense);
-  }
-
-  function unlockScreen() {
-    document.getElementById("vw-license-lock")?.remove();
-  }
-
-  async function checkLicense() {
-    try {
-      const endpoint = `${SUPABASE_URL}/rest/v1/licenses?client_id=eq.${encodeURIComponent(clientId)}&select=*`;
-      const res = await fetch(endpoint, {
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          "Cache-Control": "no-cache"
-        },
-        cache: "no-store"
-      });
-
-      if (!res.ok) {
-        renderLockScreen(null, `Gagal memverifikasi lisensi (${res.status}). Periksa koneksi internet.`);
-        return;
-      }
-
-      const rows = await res.json();
-      const license = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
-
-      if (!license) {
-        renderLockScreen(null, `Data lisensi untuk ID "${clientId}" tidak ditemukan.`);
-        return;
-      }
-
-      if (String(license.status).toLowerCase() !== "active") {
-        renderLockScreen(license, `Status lisensi saat ini "${license.status}". Hubungi admin untuk aktivasi.`);
-        return;
-      }
-
-      const expDate = parseDateOnly(license.expires_at);
-      if (!expDate) {
-        renderLockScreen(license, "Format tanggal kedaluwarsa tidak valid.");
-        return;
-      }
-
-      const graceDays = Number(license.grace_days || 0);
-      const deadline = new Date(expDate.getFullYear(), expDate.getMonth(), expDate.getDate() + graceDays);
-
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-      if (today > deadline) {
-        renderLockScreen(license, "Masa aktif lisensi sudah habis. Silakan lakukan perpanjangan (+1 bulan).");
-        return;
-      }
-
-      unlockScreen();
-    } catch (err) {
-      renderLockScreen(null, "Tidak dapat terhubung ke server lisensi. Periksa jaringan internet.");
+    function parseDateOnly(dateStr) {
+      if (!dateStr) return null;
+      const clean = String(dateStr).slice(0, 10);
+      const [y, m, d] = clean.split("-").map(Number);
+      if (!y || !m || !d) return null;
+      return new Date(y, m - 1, d);
     }
-  }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", checkLicense);
-  } else {
-    checkLicense();
-  }
-})();
-</script>
+    function formatDateID(dateObj) {
+      return dateObj.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function renderLockScreen(license, reasonText) {
+      const existing = document.getElementById("vw-license-lock");
+      if (existing) existing.remove();
+
+      const price = Number(license?.monthly_price || 50000).toLocaleString("id-ID");
+      const waNumber = String(license?.admin_wa || "6281244207788").replace(/\D/g, "");
+      const outletName = license?.client_name || clientId;
+      const expDateObj = parseDateOnly(license?.expires_at);
+      const expFormatted = expDateObj ? formatDateID(expDateObj) : "-";
+
+      const waText = encodeURIComponent(
+        `Halo Admin, saya mau perpanjang lisensi (+1 bulan) untuk outlet: ${outletName} (ID: ${clientId}). Tarif: Rp ${price}.`
+      );
+      const waUrl = `https://wa.me/${waNumber}?text=${waText}`;
+
+      const overlay = document.createElement("div");
+      overlay.id = "vw-license-lock";
+      overlay.style.cssText = `
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        background: rgba(10, 14, 20, 0.96);
+        color: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        font-family: system-ui, -apple-system, sans-serif;
+      `;
+
+      overlay.innerHTML = `
+        <div style="
+          max-width: 420px;
+          width: 100%;
+          background: #141b24;
+          border: 1px solid #263241;
+          border-radius: 16px;
+          padding: 24px;
+          box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        ">
+          <div style="font-size: 12px; color: #f87171; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 8px;">
+            LISENSI TERKUNCI
+          </div>
+          <h2 style="margin: 0 0 8px; font-size: 20px; color: #ffffff;">${outletName}</h2>
+          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #cbd5e1;">
+            ${reasonText || license?.message || "Masa aktif lisensi sudah berakhir."}
+          </p>
+          <div style="background: #0d1218; border-radius: 10px; padding: 12px; margin-bottom: 18px; font-size: 13px; color: #94a3b8;">
+            <div>ID Klien: <strong style="color:#e2e8f0;">${clientId}</strong></div>
+            <div>Jatuh Tempo: <strong style="color:#e2e8f0;">${expFormatted}</strong></div>
+            <div>Perpanjangan (+1 Bulan): <strong style="color:#4ade80;">Rp ${price}</strong></div>
+          </div>
+          <a href="${waUrl}" target="_blank" rel="noopener" style="
+            display: block;
+            text-align: center;
+            background: #16a34a;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+          ">
+            Perpanjang Lisensi (+1 Bulan) via WA
+          </a>
+          <button id="vw-recheck-license" type="button" style="
+            margin-top: 10px;
+            width: 100%;
+            background: transparent;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            cursor: pointer;
+          ">
+            Cek Ulang Status Lisensi
+          </button>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+      document.getElementById("vw-recheck-license")?.addEventListener("click", checkLicense);
+    }
+
+    function unlockScreen() {
+      document.getElementById("vw-license-lock")?.remove();
+    }
+
+    async function checkLicense() {
+      try {
+        const endpoint = `${SUPABASE_URL}/rest/v1/licenses?client_id=eq.${encodeURIComponent(clientId)}&select=*`;
+        const res = await fetch(endpoint, {
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+            "Cache-Control": "no-cache"
+          },
+          cache: "no-store"
+        });
+
+        if (!res.ok) {
+          renderLockScreen(null, `Gagal memverifikasi lisensi (${res.status}). Periksa koneksi internet.`);
+          return;
+        }
+
+        const rows = await res.json();
+        const license = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+
+        if (!license) {
+          renderLockScreen(null, `Data lisensi untuk ID "${clientId}" tidak ditemukan.`);
+          return;
+        }
+
+        if (String(license.status).toLowerCase() !== "active") {
+          renderLockScreen(license, `Status lisensi saat ini "${license.status}". Hubungi admin untuk aktivasi.`);
+          return;
+        }
+
+        const expDate = parseDateOnly(license.expires_at);
+        if (!expDate) {
+          renderLockScreen(license, "Format tanggal kedaluwarsa tidak valid.");
+          return;
+        }
+
+        const graceDays = Number(license.grace_days || 0);
+        const deadline = new Date(expDate.getFullYear(), expDate.getMonth(), expDate.getDate() + graceDays);
+
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        if (today > deadline) {
+          renderLockScreen(license, "Masa aktif lisensi sudah habis. Silakan lakukan perpanjangan (+1 bulan).");
+          return;
+        }
+
+        unlockScreen();
+      } catch (err) {
+        renderLockScreen(null, "Tidak dapat terhubung ke server lisensi. Periksa jaringan internet.");
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", checkLicense);
+    } else {
+      checkLicense();
+    }
+  })();
+  </script>
 </body>
 </html>
