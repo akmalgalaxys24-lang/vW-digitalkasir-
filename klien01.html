@@ -3,57 +3,331 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Perpanjangan Lisensi - vW Digital POS (Klien 01)</title>
+  <title>Perpanjangan Lisensi — vW Digital Pos</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #111827; color: #f9fafb; padding: 16px; margin: 0; }
-    .card { max-width: 460px; margin: 0 auto; background: #1f2937; border-radius: 12px; padding: 20px; border: 1px solid #374151; }
-    h2 { margin-top: 0; font-size: 20px; }
-    label { display: block; margin-top: 12px; margin-bottom: 6px; font-size: 14px; color: #d1d5db; }
-    select, button { width: 100%; padding: 12px; border-radius: 8px; font-size: 15px; border: none; box-sizing: border-box; }
-    select { background: #374151; color: #fff; }
-    .promo-banner { background: #172554; border: 1px solid #3b82f6; color: #dbeafe; padding: 12px; border-radius: 8px; margin-top: 12px; font-size: 13px; line-height: 1.5; }
-    .badge-diskon { display: inline-block; background: #f59e0b; color: #111827; font-weight: bold; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
-    .harga-coret { text-decoration: line-through; color: #9ca3af; font-size: 13px; margin-right: 6px; }
-    .harga-diskon { color: #34d399; font-weight: bold; font-size: 15px; }
-    .box { background: #111827; padding: 14px; border-radius: 8px; margin-top: 14px; border: 1px solid #374151; font-size: 14px; line-height: 1.65; }
-    .btn-primary { background: #10b981; color: #06281e; font-weight: bold; margin-top: 16px; cursor: pointer; }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .status-msg { margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 14px; display: none; }
-    .ok { background: #064e3b; color: #a7f3d0; display: block; }
-    .err { background: #7f1d1d; color: #fecaca; display: block; }
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-elev: #0d1320;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-text: #042017;
+      --gold: #fbbf24;
+      --promo-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.10));
+      --promo-border: rgba(52, 211, 153, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #152036 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-pill {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .client-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .client-tag strong {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .promo-box {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--promo-bg);
+      border: 1px solid var(--promo-border);
+    }
+
+    .promo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ecfdf5;
+    }
+
+    .badge-disc {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #1f1603;
+      background: var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .promo-price {
+      margin-top: 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .strike {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .disc-price {
+      color: #34d399;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .promo-note {
+      margin-top: 3px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .field {
+      margin-top: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.01em;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-elev);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .info-panel {
+      margin-top: 16px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: var(--card-elev);
+      border: 1px solid var(--border);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 13px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-row:first-child {
+      padding-top: 0;
+    }
+
+    .info-label {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .info-val {
+      color: var(--text);
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .val-highlight {
+      color: #34d399;
+      font-size: 14px;
+    }
+
+    .val-strike {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 12px;
+      margin-right: 5px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .alert-ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+    }
+
+    .alert-err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>Perpanjangan vW Digital POS</h2>
-    <p style="color:#9ca3af; font-size:13px; margin-top:4px;">ID Klien: <strong id="clientIdLabel">klien-01</strong></p>
+  <div class="wrap">
+    <div class="card">
+      <div class="top-meta">
+        <span class="brand-pill">vW Digital Pos</span>
+        <span class="client-tag">ID: <strong id="clientIdLabel">klien-01</strong></span>
+      </div>
 
-    <div class="promo-banner">
-      <strong>Promo Paket 1 Tahun (12 Bulan)</strong>
-      <span class="badge-diskon">DISKON ~10%</span><br>
-      <span class="harga-coret">Rp 2.388.000</span>
-      <span class="harga-diskon">Rp 2.149.000</span>
-      <div style="color:#93c5fd; font-size:12px; margin-top:2px;">Hemat Rp 239.000 dibanding bayar bulanan</div>
+      <h1>Perpanjangan Lisensi</h1>
+      <p class="subtitle">Pilih paket lalu transfer ke rekening resmi di bawah.</p>
+
+      <div class="promo-box">
+        <div class="promo-head">
+          <span>Paket 1 Tahun (12 Bulan)</span>
+          <span class="badge-disc">DISKON ~10%</span>
+        </div>
+        <div class="promo-price">
+          <span class="strike">Rp 2.388.000</span>
+          <span class="disc-price">Rp 2.149.000</span>
+        </div>
+        <div class="promo-note">Hemat Rp 239.000 dari tarif normal</div>
+      </div>
+
+      <div class="field">
+        <label for="paketSelect">Durasi Paket</label>
+        <select id="paketSelect" onchange="updateInfo()">
+          <option value="1|199000">1 Bulan — Rp 199.000</option>
+          <option value="2|399000">2 Bulan — Rp 399.000</option>
+          <option value="5|999999">5 Bulan — Rp 999.999</option>
+          <option value="12|2149000">1 Tahun (12 Bulan) — Rp 2.149.000 (Diskon)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="metodeSelect">Tujuan Transfer</label>
+        <select id="metodeSelect" onchange="updateInfo()">
+          <option value="transfer_seabank">Bank SeaBank</option>
+          <option value="ewallet_dana">E-Wallet DANA</option>
+        </select>
+      </div>
+
+      <div class="info-panel" id="detailBayar"></div>
+
+      <button class="btn-submit" id="btnKonfirmasi" onclick="kirimPermintaan()">Saya Sudah Bayar</button>
+      <div id="statusMsg" class="alert"></div>
     </div>
-
-    <label for="paketSelect">Pilih Durasi Perpanjangan</label>
-    <select id="paketSelect" onchange="updateInfo()">
-      <option value="1|199000">1 Bulan — Rp 199.000</option>
-      <option value="2|399000">2 Bulan — Rp 399.000</option>
-      <option value="5|999999">5 Bulan — Rp 999.999</option>
-      <option value="12|2149000">1 Tahun (12 Bulan) — Diskon Rp 2.149.000 (Harga Normal Rp 2.388.000)</option>
-    </select>
-
-    <label for="metodeSelect">Pilih Tujuan Transfer</label>
-    <select id="metodeSelect" onchange="updateInfo()">
-      <option value="transfer_seabank">Transfer Bank — SeaBank</option>
-      <option value="ewallet_dana">E-Wallet — DANA</option>
-    </select>
-
-    <div class="box" id="detailBayar"></div>
-
-    <button class="btn-primary" id="btnKonfirmasi" onclick="kirimPermintaan()">Saya Sudah Bayar</button>
-    <div id="statusMsg" class="status-msg"></div>
   </div>
 
   <script>
@@ -105,22 +379,17 @@
       const metode = document.getElementById("metodeSelect").value;
       const rek = REKENING_INFO[metode];
 
-      let nominalHtml = `<strong>${formatRupiah(paket.amount)}</strong>`;
-      if (meta.diskon && meta.normal) {
-        nominalHtml = `
-          <span class="harga-coret">${formatRupiah(meta.normal)}</span>
-          <span class="harga-diskon">${formatRupiah(paket.amount)}</span>
-          <span class="badge-diskon">DISKON</span>
-        `;
-      }
+      const nominalDisplay = meta.diskon && meta.normal
+        ? `<span class="val-strike">${formatRupiah(meta.normal)}</span><span class="val-highlight">${formatRupiah(paket.amount)}</span>`
+        : `<span class="val-highlight">${formatRupiah(paket.amount)}</span>`;
 
       document.getElementById("detailBayar").innerHTML = `
-        <div><strong>Paket:</strong> ${meta.label}</div>
-        <div><strong>Tujuan:</strong> ${rek.label}</div>
-        <div><strong>No. Rekening / HP:</strong> ${rek.nomor}</div>
-        <div><strong>Atas Nama:</strong> ${rek.an}</div>
-        <div><strong>Nominal Transfer:</strong> ${nominalHtml}</div>
-        <div><strong>Kode Order ID:</strong> ${currentOrderId}</div>
+        <div class="info-row"><span class="info-label">Paket</span><span class="info-val">${meta.label}</span></div>
+        <div class="info-row"><span class="info-label">Tujuan</span><span class="info-val">${rek.label}</span></div>
+        <div class="info-row"><span class="info-label">No. Rek / HP</span><span class="info-val">${rek.nomor}</span></div>
+        <div class="info-row"><span class="info-label">Atas Nama</span><span class="info-val">${rek.an}</span></div>
+        <div class="info-row"><span class="info-label">Nominal</span><span class="info-val">${nominalDisplay}</span></div>
+        <div class="info-row"><span class="info-label">Order ID</span><span class="info-val">${currentOrderId}</span></div>
       `;
     }
 
@@ -132,7 +401,7 @@
 
       btn.disabled = true;
       btn.textContent = "Mengirim...";
-      msg.className = "status-msg";
+      msg.className = "alert";
       msg.style.display = "none";
 
       try {
@@ -159,12 +428,12 @@
           throw new Error(errText || "Gagal mengirim permintaan");
         }
 
-        msg.className = "status-msg ok";
-        msg.innerHTML = `Permintaan terkirim (<strong>pending</strong>).<br>Order ID: <strong>${currentOrderId}</strong>.<br>Silakan tunggu konfirmasi admin setelah transfer masuk.`;
+        msg.className = "alert alert-ok";
+        msg.innerHTML = `Permintaan tercatat (<strong>pending</strong>).<br>Order ID: <strong>${currentOrderId}</strong>.<br>Menunggu verifikasi transfer masuk.`;
         currentOrderId = buatOrderId();
         updateInfo();
       } catch (err) {
-        msg.className = "status-msg err";
+        msg.className = "alert alert-err";
         msg.textContent = "Gagal kirim: " + err.message;
       } finally {
         btn.disabled = false;
