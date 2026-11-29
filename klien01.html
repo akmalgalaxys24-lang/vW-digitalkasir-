@@ -385,19 +385,21 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-check:active { background: #ecfdf5; border-color: var(--emerald); }
 
     .notif-box {
-      padding: 12px 14px;
-      border-radius: 14px;
+      padding: 11px 13px;
+      border-radius: 13px;
       font-size: 12.5px;
-      line-height: 1.5;
+      line-height: 1.45;
       margin-bottom: 12px;
       background: #fffbeb;
       border: 1px solid #fcd34d;
       color: #92400e;
+      font-weight: 600;
     }
 
     .notif-box.approved {
@@ -491,13 +493,13 @@
       <div class="status-head">
         <div>
           <h2>Status & Penambahan Waktu</h2>
-          <p class="desc" style="margin-top:2px;">Pantau status approval & perpanjangan durasi.</p>
+          <p class="desc" style="margin-top:2px;">Cek status perpanjangan lisensi.</p>
         </div>
         <button type="button" class="btn-check" id="btnCekStatus" onclick="cekStatusPerpanjangan()">Cek Status</button>
       </div>
 
       <div id="notifPenambahan" class="notif-box">
-        Belum ada riwayat permintaan perpanjangan untuk <strong>klien-01</strong>.
+        Belum ada data perpanjangan.
       </div>
 
       <div class="detail-box" style="margin-top:0;" id="statusDetailBox">
@@ -664,7 +666,7 @@
         }
 
         msg.className = "notice notice-ok";
-        msg.innerHTML = `Permintaan tercatat (<strong>pending</strong>).<br>Order ID: <strong>${currentOrderId}</strong>.<br>Menunggu verifikasi transfer masuk.`;
+        msg.innerHTML = `Permintaan tercatat (<strong>pending</strong>).<br>Order ID: <strong>${currentOrderId}</strong>.`;
         currentOrderId = buatOrderId();
         renderDetail();
         await cekStatusPerpanjangan();
@@ -696,12 +698,12 @@
           }
         });
 
-        if (!res.ok) throw new Error(await res.text());
+        if (!res.ok) throw new Error("Gagal cek status");
         const rows = await res.json();
 
         if (!rows.length) {
           notif.className = "notif-box";
-          notif.innerHTML = `Belum ada permintaan perpanjangan untuk <strong>${CLIENT_ID}</strong>.`;
+          notif.textContent = "Belum ada data perpanjangan.";
           return;
         }
 
@@ -716,14 +718,14 @@
 
         if (statusLower === "approved") {
           notif.className = "notif-box approved";
-          notif.innerHTML = `<strong>Lisensi diperpanjang (+${durasiLabel})!</strong><br>Permintaan <strong>${latest.order_id}</strong> sudah di-approve dan waktu aktif akun ditambahkan.`;
+          notif.textContent = `Lisensi aktif (+${durasiLabel}).`;
         } else {
           notif.className = "notif-box";
-          notif.innerHTML = `<strong>Menunggu Approval Admin</strong><br>Permintaan <strong>${latest.order_id}</strong> (+${durasiLabel}) masih berstatus <strong>${latest.status}</strong>.`;
+          notif.textContent = "Menunggu persetujuan admin.";
         }
       } catch (err) {
         notif.className = "notif-box";
-        notif.innerHTML = `Gagal memuat status: ${err.message}`;
+        notif.textContent = "Cek API key Supabase terlebih dahulu.";
       } finally {
         btn.disabled = false;
         btn.textContent = "Cek Status";
