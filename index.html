@@ -414,52 +414,9 @@
       min-width: 130px;
       text-align: center;
     }
-
-    #licenseLockOverlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(30, 27, 24, 0.94);
-      color: #fff;
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .lock-box {
-      background: #ffffff;
-      color: #1e1b18;
-      max-width: 420px;
-      width: 100%;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .lock-btn {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 11px 16px;
-      border-radius: 10px;
-      background: #166534;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-    }
   </style>
 </head>
 <body>
-  <div id="licenseLockOverlay">
-    <div class="lock-box">
-      <h3 id="lockTitle" style="margin:0 0 8px;">Lisensi Expired / Hold</h3>
-      <p id="lockDesc" style="margin:0; font-size:14px; color:#6e655f; line-height:1.5;"></p>
-      <a id="lockWaBtn" href="#" target="_blank" rel="noopener" class="lock-btn">Chat Admin via WhatsApp</a>
-    </div>
-  </div>
-
   <header>
     <div class="header-brand">
       <img
@@ -691,13 +648,6 @@
     const urlParams = new URLSearchParams(window.location.search);
     const CLIENT_ID = (urlParams.get("client") || "klien-01").trim();
 
-    const REMOTE_LICENSE_CONFIG = {
-      clientId: CLIENT_ID,
-      licenseUrl: "https://raw.githubusercontent.com/akmalgalaxys24-lang/vW-digitalkasir-/main/licenses.json",
-      cacheKey: `vw_kasir_remote_license_v5_${CLIENT_ID}`,
-      defaultWa: "6281244207788"
-    };
-
     const STORAGE_KEYS = {
       config: `vw_kasir_config_v5_${CLIENT_ID}`,
       menus: `vw_kasir_menus_v5_${CLIENT_ID}`,
@@ -757,6 +707,18 @@
         .replace(/"/g, "&quot;");
     }
 
+    function isSafePhotoUrl(url) {
+      const val = String(url || "").trim();
+      if (!val) return false;
+      if (val.startsWith("data:image/")) return true;
+      try {
+        const parsed = new URL(val);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
     function checkAdminPin() {
       if (!config.adminPin) return true;
       const input = prompt("Input PIN Admin:");
@@ -807,7 +769,7 @@
     function showPhotoPreview(src) {
       const wrap = document.getElementById("photoPreviewWrap");
       const img = document.getElementById("photoPreviewImg");
-      if (src) {
+      if (src && isSafePhotoUrl(src)) {
         img.src = src;
         wrap.classList.remove("hidden");
         wrap.style.display = "flex";
@@ -844,7 +806,7 @@
 
     function handlePhotoUrlInput() {
       const urlVal = document.getElementById("newMenuPhotoUrl").value.trim();
-      if (urlVal) {
+      if (urlVal && isSafePhotoUrl(urlVal)) {
         uploadedPhotoDataUrl = "";
         showPhotoPreview(urlVal);
       } else if (!uploadedPhotoDataUrl) {
@@ -874,7 +836,8 @@
       const name = document.getElementById("newMenuName").value.trim();
       const price = Number(document.getElementById("newMenuPrice").value);
       const urlPhoto = document.getElementById("newMenuPhotoUrl").value.trim();
-      const finalPhoto = uploadedPhotoDataUrl || urlPhoto || "";
+      const safeUrlPhoto = isSafePhotoUrl(urlPhoto) ? urlPhoto : "";
+      const finalPhoto = uploadedPhotoDataUrl || safeUrlPhoto || "";
 
       if (!name || !price || price <= 0) {
         alert("Lengkapi nama item dan harga yang valid.");
@@ -924,7 +887,7 @@
 
     function renderMenuThumb(item) {
       const initial = escapeHtml((item.name || "?").trim().charAt(0).toUpperCase() || "M");
-      if (item.photo) {
+      if (item.photo && isSafePhotoUrl(item.photo)) {
         return `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" onerror="this.style.display='none'; this.parentNode.textContent='${initial}';" />`;
       }
       return initial;
@@ -1379,122 +1342,7 @@
       renderRecap();
     }
 
-    function parseLicenseDate(dateStr) {
-      if (!dateStr) return null;
-      const parts = String(dateStr).split("-").map(Number);
-      if (parts.length !== 3) return null;
-      return new Date(parts[0], parts[1] - 1, parts[2]);
-    }
-
-    function getLicenseToday() {
-      const now = new Date();
-      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    }
-
-    function evaluateRemoteLicense(record) {
-      if (!record) return { locked: false, warning: "" };
-      const waContact = record["vw-admin"] || record.adminWa || record["vw-digitalPosWa"] || REMOTE_LICENSE_CONFIG.defaultWa;
-
-      if (record.status === "suspended") {
-        return {
-          locked: true,
-          title: "Lisensi On Hold",
-          desc: record.message || "Akses POS lagi di-hold. Kontak admin buat aktifin lagi!",
-          wa: waContact
-        };
-      }
-
-      const today = getLicenseToday();
-      const expDate = parseLicenseDate(record.expiresAt);
-      if (!expDate) return { locked: false, warning: "" };
-
-      const graceDays = Number(record.graceDays || 0);
-      const hardLockDate = new Date(expDate.getFullYear(), expDate.getMonth(), expDate.getDate() + graceDays);
-
-      if (today > hardLockDate) {
-        return {
-          locked: true,
-          title: "Masa Aktif Berakhir",
-          desc: `${record.message || "Lisensi kamu udah expired"} (Jatuh tempo: ${record.expiresAt}).`,
-          wa: waContact
-        };
-      }
-
-      if (today > expDate) {
-        const sisaHari = Math.ceil((hardLockDate - today) / (1000 * 60 * 60 * 24));
-        return {
-          locked: false,
-          warning: `Grace period: jatuh tempo ${record.expiresAt}. Full lock dalam ${sisaHari} hari.`
-        };
-      }
-
-      const diffDays = Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
-      if (diffDays <= 5) {
-        return {
-          locked: false,
-          warning: `Reminder: lisensi expired pada ${record.expiresAt} (${diffDays} hari lagi).`
-        };
-      }
-
-      return { locked: false, warning: "" };
-    }
-
-    function applyRemoteLicenseUi(result) {
-      const overlay = document.getElementById("licenseLockOverlay");
-      const banner = document.getElementById("infoBanner");
-
-      if (result.locked) {
-        document.getElementById("lockTitle").textContent = result.title;
-        document.getElementById("lockDesc").textContent = result.desc;
-        const waNum = String(result.wa || "").replace(/[^0-9]/g, "");
-        const msg = encodeURIComponent(`Halo min, mau perpanjang lisensi POS (${REMOTE_LICENSE_CONFIG.clientId}).`);
-        document.getElementById("lockWaBtn").href = waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`;
-        overlay.style.display = "flex";
-        return;
-      }
-
-      overlay.style.display = "none";
-
-      if (result.warning && banner && banner.parentNode) {
-        let warnEl = document.getElementById("licenseWarningText");
-        if (!warnEl) {
-          warnEl = document.createElement("div");
-          warnEl.id = "licenseWarningText";
-          warnEl.className = "banner banner-warn";
-          banner.parentNode.insertBefore(warnEl, banner);
-        }
-        warnEl.textContent = result.warning;
-      }
-    }
-
-    async function syncRemoteLicense() {
-      let cached = null;
-      try {
-        cached = JSON.parse(localStorage.getItem(REMOTE_LICENSE_CONFIG.cacheKey) || "null");
-      } catch {}
-
-      if (cached) {
-        applyRemoteLicenseUi(evaluateRemoteLicense(cached));
-      }
-
-      try {
-        const sep = REMOTE_LICENSE_CONFIG.licenseUrl.includes("?") ? "&" : "?";
-        const res = await fetch(`${REMOTE_LICENSE_CONFIG.licenseUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const allData = await res.json();
-        const record = allData[REMOTE_LICENSE_CONFIG.clientId];
-        if (!record) return;
-
-        try {
-          localStorage.setItem(REMOTE_LICENSE_CONFIG.cacheKey, JSON.stringify(record));
-        } catch {}
-
-        applyRemoteLicenseUi(evaluateRemoteLicense(record));
-      } catch {}
-    }
-
     renderAll();
-    syncRemoteLicense();
   </script>
 
   <script>
@@ -1614,14 +1462,14 @@
           <div style="font-size: 12px; color: #f87171; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 8px;">
             LISENSI TERKUNCI
           </div>
-          <h2 style="margin: 0 0 8px; font-size: 20px; color: #ffffff;">${outletName}</h2>
+          <h2 style="margin: 0 0 8px; font-size: 20px; color: #ffffff;">${escapeHtml(outletName)}</h2>
           <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #cbd5e1;">
-            ${statusMessage}
+            ${escapeHtml(statusMessage)}
           </p>
           <div style="background: #0d1218; border-radius: 10px; padding: 12px; margin-bottom: 14px; font-size: 13px; color: #94a3b8;">
-            <div>ID Klien: <strong style="color:#e2e8f0;">${clientId}</strong></div>
-            <div>Masa Aktif Anda: <strong style="color:#e2e8f0;">${masaAktifFormatted}</strong></div>
-            <div>Pilihan Perpanjangan: <strong id="vw-pkg-price" style="color:#4ade80;">${pkg.label}</strong></div>
+            <div>ID Klien: <strong style="color:#e2e8f0;">${escapeHtml(clientId)}</strong></div>
+            <div>Masa Aktif Anda: <strong style="color:#e2e8f0;">${escapeHtml(masaAktifFormatted)}</strong></div>
+            <div>Pilihan Perpanjangan: <strong id="vw-pkg-price" style="color:#4ade80;">${escapeHtml(pkg.label)}</strong></div>
           </div>
           <div style="margin-bottom: 16px;">
             <div style="font-size: 12px; color: #94a3b8; margin-bottom: 4px;">Pilih paket perpanjangan:</div>
