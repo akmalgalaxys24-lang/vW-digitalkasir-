@@ -6,19 +6,16 @@
   <title>Perpanjangan Lisensi — vW Digital Pos</title>
   <style>
     :root {
-      --bg-bone: #f4f1ea;
-      --bg-bone-2: #ebe6dc;
+      --bone-1: #f5f2eb;
+      --bone-2: #eae4d7;
       --card: #ffffff;
-      --card-soft: #faf8f4;
+      --surface: #faf8f4;
       --border: rgba(15, 23, 42, 0.10);
       --border-active: #059669;
       --text: #0f172a;
       --muted: #64748b;
       --emerald: #059669;
       --emerald-bright: #10b981;
-      --gold-bg: #fffbeb;
-      --gold-border: #f59e0b;
-      --gold-text: #92400e;
     }
 
     * { box-sizing: border-box; }
@@ -30,8 +27,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(ellipse 85% 45% at 50% -8%, rgba(255, 255, 255, 0.9), transparent 70%),
-        linear-gradient(180deg, var(--bg-bone) 0%, var(--bg-bone-2) 100%);
+        radial-gradient(ellipse 90% 45% at 50% -5%, rgba(255, 255, 255, 0.92), transparent 72%),
+        linear-gradient(180deg, var(--bone-1) 0%, var(--bone-2) 100%);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -46,7 +43,7 @@
       border-radius: 22px;
       padding: 22px 20px;
       box-shadow:
-        0 18px 40px rgba(15, 23, 42, 0.08),
+        0 18px 42px rgba(15, 23, 42, 0.08),
         0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
@@ -81,7 +78,7 @@
     .client-pill {
       font-size: 12px;
       color: var(--muted);
-      background: var(--card-soft);
+      background: var(--surface);
       border: 1px solid var(--border);
       padding: 5px 10px;
       border-radius: 999px;
@@ -184,7 +181,7 @@
       padding: 13px 14px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: var(--card-soft);
+      background: var(--surface);
       color: var(--text);
       font-size: 14px;
       font-weight: 600;
@@ -205,74 +202,45 @@
 
     .method-btn {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 5px;
       width: 100%;
-      padding: 11px 12px;
+      min-height: 64px;
+      padding: 10px 11px;
       border-radius: 14px;
-      background: var(--card-soft);
+      background: #ffffff;
       border: 1px solid var(--border);
-      color: var(--text);
       cursor: pointer;
-      text-align: left;
       transition: all 0.18s ease;
     }
 
     .method-btn.active {
       border-color: var(--border-active);
-      background: #ecfdf5;
+      background: #f0fdf4;
       box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16);
     }
 
-    .logo-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .logo-icon svg {
-      width: 24px;
-      height: 24px;
-      display: block;
-    }
-
-    .logo-seabank {
-      background: linear-gradient(145deg, #ff7a2f, #e64a19);
-      box-shadow: 0 6px 14px rgba(230, 74, 25, 0.22);
-    }
-
-    .logo-dana {
-      background: linear-gradient(145deg, #1ea1f2, #0277bd);
-      box-shadow: 0 6px 14px rgba(2, 119, 189, 0.22);
-    }
-
-    .method-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .method-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .method-type {
-      font-size: 11px;
+    .method-caption {
+      font-size: 10.5px;
+      font-weight: 700;
       color: var(--muted);
-      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-logo-svg {
+      display: block;
+      height: 24px;
+      width: auto;
+      max-width: 100%;
     }
 
     .detail-box {
       margin-top: 16px;
       padding: 15px;
       border-radius: 16px;
-      background: var(--card-soft);
+      background: var(--surface);
       border: 1px solid var(--border);
     }
 
@@ -280,18 +248,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding-bottom: 11px;
       margin-bottom: 8px;
       border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-    }
-
-    .detail-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text);
     }
 
     .verified-pill {
@@ -301,6 +261,7 @@
       padding: 3px 8px;
       border-radius: 999px;
       font-weight: 800;
+      flex-shrink: 0;
     }
 
     .d-row {
@@ -449,29 +410,24 @@
         <span class="section-label">Tujuan Transfer</span>
         <div class="method-grid">
           <button type="button" class="method-btn active" id="btnSeaBank" onclick="pilihMetode('transfer_seabank')">
-            <span class="logo-icon logo-seabank" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M5 14.5C7.2 12.2 9.6 12.2 12 14.5C14.4 16.8 16.8 16.8 19 14.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M5 9.5C7.2 7.2 9.6 7.2 12 9.5C14.4 11.8 16.8 11.8 19 9.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="method-text">
-              <span class="method-name">SeaBank</span>
-              <span class="method-type">Transfer Bank</span>
-            </span>
+            <svg class="brand-logo-svg" viewBox="0 0 132 34" fill="none" aria-label="SeaBank">
+              <circle cx="17" cy="15" r="12.5" stroke="#f05a1a" stroke-width="2.2"/>
+              <circle cx="17" cy="15" r="9.6" fill="#f05a1a"/>
+              <text x="17" y="19.5" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="13">S</text>
+              <path d="M5 28.5C9.5 25.5 14 25.5 17 27.5C20 29.5 24.5 29.5 29 27" stroke="#1b75bc" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8.5 31.8C12 30 15 30 17.5 31.3C20 32.6 23.5 32.5 26.5 31" stroke="#1b75bc" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="35" y="22.5" fill="#f05a1a" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" letter-spacing="-0.4">SeaBank</text>
+            </svg>
+            <span class="method-caption">Transfer Bank</span>
           </button>
 
           <button type="button" class="method-btn" id="btnDana" onclick="pilihMetode('ewallet_dana')">
-            <span class="logo-icon logo-dana" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="7.2" stroke="#ffffff" stroke-width="2.2"/>
-                <path d="M9.5 12.2L11.4 14.1L15 10" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <span class="method-text">
-              <span class="method-name">DANA</span>
-              <span class="method-type">E-Wallet</span>
-            </span>
+            <svg class="brand-logo-svg" viewBox="0 0 116 32" fill="none" aria-label="DANA">
+              <circle cx="16" cy="16" r="13.5" fill="#108ee9"/>
+              <path d="M8.5 12.2C11.2 10.6 14 11.4 16.5 12.2C19 13 21.5 12.6 23.5 11.5V19.6C21.5 20.7 19 21.1 16.5 20.3C14 19.5 11.2 18.7 8.5 20.3V12.2Z" fill="#ffffff"/>
+              <text x="35" y="22.5" fill="#108ee9" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="19" letter-spacing="1.2">DANA</text>
+            </svg>
+            <span class="method-caption">E-Wallet</span>
           </button>
         </div>
       </div>
@@ -501,8 +457,7 @@
       transfer_seabank: {
         name: "SeaBank",
         subtitle: "Transfer Bank Resmi",
-        logoClass: "logo-seabank",
-        svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 14.5C7.2 12.2 9.6 12.2 12 14.5C14.4 16.8 16.8 16.8 19 14.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M5 9.5C7.2 7.2 9.6 7.2 12 9.5C14.4 11.8 16.8 11.8 19 9.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+        logoSvg: `<svg style="height:24px;width:auto;" viewBox="0 0 132 34" fill="none" aria-label="SeaBank"><circle cx="17" cy="15" r="12.5" stroke="#f05a1a" stroke-width="2.2"/><circle cx="17" cy="15" r="9.6" fill="#f05a1a"/><text x="17" y="19.5" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="13">S</text><path d="M5 28.5C9.5 25.5 14 25.5 17 27.5C20 29.5 24.5 29.5 29 27" stroke="#1b75bc" stroke-width="2.5" stroke-linecap="round"/><path d="M8.5 31.8C12 30 15 30 17.5 31.3C20 32.6 23.5 32.5 26.5 31" stroke="#1b75bc" stroke-width="2.2" stroke-linecap="round"/><text x="35" y="22.5" fill="#f05a1a" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18.5" letter-spacing="-0.4">SeaBank</text></svg>`,
         number: "901958896812",
         numberLabel: "No. Rekening",
         holder: "Muh Akmal"
@@ -510,8 +465,7 @@
       ewallet_dana: {
         name: "DANA",
         subtitle: "Transfer E-Wallet Resmi",
-        logoClass: "logo-dana",
-        svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.2" stroke="#ffffff" stroke-width="2.2"/><path d="M9.5 12.2L11.4 14.1L15 10" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        logoSvg: `<svg style="height:24px;width:auto;" viewBox="0 0 116 32" fill="none" aria-label="DANA"><circle cx="16" cy="16" r="13.5" fill="#108ee9"/><path d="M8.5 12.2C11.2 10.6 14 11.4 16.5 12.2C19 13 21.5 12.6 23.5 11.5V19.6C21.5 20.7 19 21.1 16.5 20.3C14 19.5 11.2 18.7 8.5 20.3V12.2Z" fill="#ffffff"/><text x="35" y="22.5" fill="#108ee9" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="19" letter-spacing="1.2">DANA</text></svg>`,
         number: "0812 4420 7788",
         numberLabel: "No. DANA",
         holder: "Muh Akmal"
@@ -561,12 +515,9 @@
 
       document.getElementById("detailBox").innerHTML = `
         <div class="detail-head">
-          <div class="detail-brand">
-            <span class="logo-icon ${rek.logoClass}" style="width:30px;height:30px;border-radius:9px;">${rek.svg}</span>
-            <div>
-              <div>${rek.name}</div>
-              <div style="font-size:11px;color:var(--muted);font-weight:500;">${rek.subtitle}</div>
-            </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            ${rek.logoSvg}
+            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">${rek.subtitle}</span>
           </div>
           <span class="verified-pill">VERIFIED</span>
         </div>
