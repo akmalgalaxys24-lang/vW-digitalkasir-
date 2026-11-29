@@ -6,39 +6,44 @@
   <title>Akun Induk — vW Digital Pos</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #121826;
-      --card-elev: #0d1320;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f3f6fb;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-text: #042017;
-      --warn: #fbbf24;
-      --danger: #f87171;
+      --bone-1: #f5f2eb;
+      --bone-2: #eae4d7;
+      --card: #ffffff;
+      --surface: #faf8f4;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --muted: #64748b;
+      --emerald: #059669;
+      --emerald-bright: #10b981;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 20px 16px 40px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #152036 0%, var(--bg) 58%);
-      color: var(--text);
+      padding: 22px 16px 44px;
       min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -5%, rgba(255, 255, 255, 0.92), transparent 72%),
+        linear-gradient(180deg, var(--bone-1) 0%, var(--bone-2) 100%);
+      -webkit-font-smoothing: antialiased;
     }
 
-    .wrap { max-width: 540px; margin: 0 auto; }
+    .wrap {
+      max-width: 500px;
+      margin: 0 auto;
+    }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow:
+        0 18px 42px rgba(15, 23, 42, 0.08),
+        0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .top-bar {
@@ -46,78 +51,116 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 12px;
-      font-weight: 600;
-      color: #fde68a;
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      padding: 4px 10px;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
-    h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-    .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .sub {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
 
     input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--card-elev);
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text);
       font-size: 14px;
-      margin-top: 12px;
+      font-weight: 600;
+      margin-top: 14px;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
     }
 
     button {
       border: none;
-      border-radius: 11px;
-      font-weight: 700;
+      border-radius: 14px;
+      font-weight: 800;
       cursor: pointer;
-      transition: opacity 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
+    button:active:not(:disabled) { transform: scale(0.99); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-primary {
       width: 100%;
-      margin-top: 12px;
-      padding: 12px 14px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 14px;
+      margin-top: 14px;
+      padding: 13.5px 16px;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      font-size: 14.5px;
+      box-shadow: 0 10px 22px rgba(5, 150, 105, 0.24);
     }
 
     .btn-refresh {
-      padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.08);
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .btn-approve {
       width: 100%;
       margin-top: 12px;
-      padding: 11px 14px;
-      background: var(--accent);
-      color: var(--accent-text);
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
       font-size: 13.5px;
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.22);
     }
 
-    .btn-approve:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
-
-    .req-list { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .req-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
     .req-item {
-      background: var(--card-elev);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 14px 15px;
     }
 
     .req-head {
@@ -125,54 +168,75 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
     }
 
-    .order-code { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+    .order-code {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
 
     .status-badge {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 800;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(251, 191, 36, 0.16);
-      color: var(--warn);
+      background: #fef3c7;
+      color: #92400e;
       text-transform: uppercase;
+      flex-shrink: 0;
     }
 
     .row {
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      padding: 4px 0;
+      padding: 5px 0;
       gap: 10px;
     }
 
     .row span:first-child { color: var(--muted); }
-    .row span:last-child { font-weight: 600; text-align: right; }
-    .nominal { color: #34d399; }
+    .row span:last-child { font-weight: 700; text-align: right; color: var(--text); }
+    .nominal { color: #047857 !important; font-weight: 800 !important; }
 
     .msg {
-      margin-top: 12px;
-      padding: 11px 13px;
-      border-radius: 12px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
       font-size: 13px;
       line-height: 1.45;
       display: none;
+      font-weight: 600;
     }
 
-    .msg-ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); color: #a7f3d0; }
-    .msg-err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.35); color: #fecaca; }
+    .msg-ok {
+      display: block;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .msg-err {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
 
     .empty {
       text-align: center;
-      padding: 24px 12px;
+      padding: 22px 14px;
       color: var(--muted);
-      font-size: 13.5px;
-      background: var(--card-elev);
-      border-radius: 14px;
-      border: 1px dashed var(--border-strong);
+      font-size: 13px;
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px dashed rgba(15, 23, 42, 0.16);
       margin-top: 14px;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -180,22 +244,22 @@
   <div class="wrap">
     <div class="card" id="lockCard">
       <div class="top-bar">
-        <span class="pill">Akun Induk • vW Digital Pos</span>
+        <span class="pill"><span class="dot-live"></span> Akun Induk • vW Digital Pos</span>
       </div>
       <h1>Masuk Panel Induk</h1>
       <p class="sub">Verifikasi dana masuk ke SeaBank / DANA sebelum approve.</p>
       <input type="password" id="pinInput" placeholder="Masukkan PIN Akun Induk" />
-      <button class="btn-primary" onclick="bukaPanel()">Buka Daftar Permintaan</button>
+      <button type="button" class="btn-primary" onclick="bukaPanel()">Buka Daftar Permintaan</button>
       <div id="lockMsg" class="msg"></div>
     </div>
 
     <div class="card" id="panelCard" style="display:none;">
       <div class="top-bar">
-        <span class="pill">Akun Induk • vW Digital Pos</span>
-        <button class="btn-refresh" onclick="muatPending()">Refresh</button>
+        <span class="pill"><span class="dot-live"></span> Akun Induk • vW Digital Pos</span>
+        <button type="button" class="btn-refresh" onclick="muatPending()">Refresh</button>
       </div>
       <h1>Permintaan Pending</h1>
-      <p class="sub">Pastikan saldo sudah masuk di rekening sebelum klik Approve.</p>
+      <p class="sub">Pastikan dana sudah masuk sebelum klik Approve.</p>
 
       <div id="panelMsg" class="msg"></div>
       <div id="listContainer" class="req-list"></div>
@@ -214,9 +278,9 @@
     }
 
     function formatMetode(m) {
-      if (m === "transfer_seabank") return "Bank SeaBank";
-      if (m === "ewallet_dana") return "E-Wallet DANA";
-      return m || "Transfer Rekening";
+      if (m === "transfer_seabank") return "SeaBank";
+      if (m === "ewallet_dana") return "DANA";
+      return m || "Transfer";
     }
 
     function showMsg(elId, type, text) {
@@ -228,7 +292,7 @@
     function bukaPanel() {
       const pin = document.getElementById("pinInput").value.trim();
       if (pin !== ADMIN_PIN) {
-        showMsg("lockMsg", "err", "PIN salah. Coba periksa kembali.");
+        showMsg("lockMsg", "err", "PIN salah.");
         return;
       }
       document.getElementById("lockCard").style.display = "none";
@@ -238,7 +302,7 @@
 
     async function muatPending() {
       const container = document.getElementById("listContainer");
-      container.innerHTML = `<div class="empty">Memuat data permintaan pending...</div>`;
+      container.innerHTML = `<div class="empty">Memuat permintaan pending...</div>`;
 
       try {
         const url = `${SUPABASE_URL}/rest/v1/renewal_requests?status=eq.pending&order=created_at.desc`;
@@ -249,11 +313,11 @@
           }
         });
 
-        if (!res.ok) throw new Error(await res.text());
+        if (!res.ok) throw new Error("Gagal memuat data");
         const rows = await res.json();
 
         if (!rows.length) {
-          container.innerHTML = `<div class="empty">Tidak ada permintaan berstatus <strong>pending</strong> saat ini.</div>`;
+          container.innerHTML = `<div class="empty">Tidak ada permintaan pending.</div>`;
           return;
         }
 
@@ -267,23 +331,22 @@
             <div class="row"><span>Durasi</span><span>${item.months} Bulan</span></div>
             <div class="row"><span>Nominal</span><span class="nominal">${formatRupiah(item.amount)}</span></div>
             <div class="row"><span>Tujuan</span><span>${formatMetode(item.payment_method)}</span></div>
-            <button class="btn-approve" id="btn-${item.id}" onclick="approveRequest('${item.id}', '${item.client_id}', ${item.months}, '${item.order_id}')">
+            <button type="button" class="btn-approve" id="btn-${item.id}" onclick="approveRequest('${item.id}', '${item.client_id}', ${item.months}, '${item.order_id}')">
               Approve & Perpanjang
             </button>
           </div>
         `).join("");
       } catch (err) {
-        container.innerHTML = `<div class="empty">Gagal memuat data: ${err.message}</div>`;
+        container.innerHTML = `<div class="empty">Cek API key Supabase terlebih dahulu.</div>`;
       }
     }
 
     async function approveRequest(rowId, clientId, months, orderId) {
       const btn = document.getElementById(`btn-${rowId}`);
       btn.disabled = true;
-      btn.textContent = "Memproses Approve...";
+      btn.textContent = "Memproses...";
 
       try {
-        // 1. Panggil webhook-perpanjangan
         const whRes = await fetch(WEBHOOK_URL, {
           method: "POST",
           headers: {
@@ -298,11 +361,9 @@
         });
 
         if (!whRes.ok) {
-          const whErr = await whRes.text();
-          throw new Error("Webhook gagal: " + (whErr || whRes.status));
+          throw new Error("Webhook gagal");
         }
 
-        // 2. Ubah status di renewal_requests menjadi approved
         const updRes = await fetch(`${SUPABASE_URL}/rest/v1/renewal_requests?id=eq.${encodeURIComponent(rowId)}`, {
           method: "PATCH",
           headers: {
@@ -318,11 +379,10 @@
         });
 
         if (!updRes.ok) {
-          const updErr = await updRes.text();
-          throw new Error("Update status gagal: " + (updErr || updRes.status));
+          throw new Error("Update status gagal");
         }
 
-        showMsg("panelMsg", "ok", `Berhasil di-approve untuk <strong>${clientId}</strong> (${months} bulan, Order: <strong>${orderId}</strong>).`);
+        showMsg("panelMsg", "ok", `Berhasil di-approve (${orderId}).`);
         await muatPending();
       } catch (err) {
         showMsg("panelMsg", "err", err.message);
