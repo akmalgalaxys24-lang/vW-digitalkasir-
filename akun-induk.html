@@ -15,6 +15,7 @@
       --muted: #64748b;
       --emerald: #059669;
       --emerald-bright: #10b981;
+      --rose: #dc2626;
     }
 
     * { box-sizing: border-box; }
@@ -139,18 +140,56 @@
       font-weight: 700;
     }
 
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tab-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #065f46;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
     .btn-approve {
       width: 100%;
-      margin-top: 12px;
-      padding: 12px 14px;
+      padding: 11px 12px;
       background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff;
-      font-size: 13.5px;
-      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.22);
+      font-size: 13px;
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.20);
+    }
+
+    .btn-reject {
+      width: 100%;
+      padding: 11px 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--rose);
+      font-size: 13px;
     }
 
     .req-list {
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -189,6 +228,16 @@
       color: #92400e;
       text-transform: uppercase;
       flex-shrink: 0;
+    }
+
+    .status-badge.approved {
+      background: #d1fae5;
+      color: #047857;
+    }
+
+    .status-badge.rejected {
+      background: #fee2e2;
+      color: #991b1b;
     }
 
     .row {
@@ -235,7 +284,7 @@
       background: var(--surface);
       border-radius: 16px;
       border: 1px dashed rgba(15, 23, 42, 0.16);
-      margin-top: 14px;
+      margin-top: 12px;
       font-weight: 600;
     }
   </style>
@@ -256,10 +305,16 @@
     <div class="card" id="panelCard" style="display:none;">
       <div class="top-bar">
         <span class="pill"><span class="dot-live"></span> Akun Induk • vW Digital Pos</span>
-        <button type="button" class="btn-refresh" onclick="muatPending()">Refresh</button>
+        <button type="button" class="btn-refresh" onclick="muatData()">Refresh</button>
       </div>
-      <h1>Permintaan Pending</h1>
+      <h1>Kelola Permintaan Lisensi</h1>
       <p class="sub">Pastikan dana sudah masuk sebelum klik Approve.</p>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-pending" onclick="gantiFilter('pending')">Pending</button>
+        <button type="button" class="tab-btn" id="tab-approved" onclick="gantiFilter('approved')">Approved</button>
+        <button type="button" class="tab-btn" id="tab-rejected" onclick="gantiFilter('rejected')">Rejected</button>
+      </div>
 
       <div id="panelMsg" class="msg"></div>
       <div id="listContainer" class="req-list"></div>
@@ -272,6 +327,8 @@
     const WEBHOOK_URL = "MASUKKAN_URL_WEBHOOK_PERPANJANGAN_DI_SINI";
     const WEBHOOK_SECRET = "MASUKKAN_WEBHOOK_SECRET_KAMU_DI_SINI";
     const ADMIN_PIN = "071004";
+
+    let activeFilter = "pending";
 
     function formatRupiah(n) {
       return "Rp " + Number(n || 0).toLocaleString("id-ID");
@@ -297,15 +354,23 @@
       }
       document.getElementById("lockCard").style.display = "none";
       document.getElementById("panelCard").style.display = "block";
-      muatPending();
+      muatData();
     }
 
-    async function muatPending() {
+    function gantiFilter(status) {
+      activeFilter = status;
+      ["pending", "approved", "rejected"].forEach(s => {
+        document.getElementById(`tab-${s}`).classList.toggle("active", s === status);
+      });
+      muatData();
+    }
+
+    async function muatData() {
       const container = document.getElementById("listContainer");
-      container.innerHTML = `<div class="empty">Memuat permintaan pending...</div>`;
+      container.innerHTML = `<div class="empty">Memuat data ${activeFilter}...</div>`;
 
       try {
-        const url = `${SUPABASE_URL}/rest/v1/renewal_requests?status=eq.pending&order=created_at.desc`;
+        const url = `${SUPABASE_URL}/rest/v1/renewal_requests?status=eq.${encodeURIComponent(activeFilter)}&order=created_at.desc`;
         const res = await fetch(url, {
           headers: {
             "apikey": SUPABASE_ANON_KEY,
@@ -320,34 +385,47 @@
         const rows = await res.json();
 
         if (!rows.length) {
-          container.innerHTML = `<div class="empty">Tidak ada permintaan pending.</div>`;
+          container.innerHTML = `<div class="empty">Tidak ada data berstatus ${activeFilter}.</div>`;
           return;
         }
 
-        container.innerHTML = rows.map(item => `
-          <div class="req-item" id="row-${item.id}">
-            <div class="req-head">
-              <span class="order-code">${item.order_id}</span>
-              <span class="status-badge">${item.status}</span>
+        container.innerHTML = rows.map(item => {
+          const st = String(item.status || "").toLowerCase();
+          const aksiHtml = st === "pending"
+            ? `<div class="action-grid">
+                 <button type="button" class="btn-approve" id="btn-app-${item.id}" onclick="approveRequest('${item.id}', '${item.client_id}', ${item.months}, '${item.order_id}')">
+                   Approve & Perpanjang
+                 </button>
+                 <button type="button" class="btn-reject" id="btn-rej-${item.id}" onclick="rejectRequest('${item.id}', '${item.order_id}')">
+                   Tolak
+                 </button>
+               </div>`
+            : "";
+
+          return `
+            <div class="req-item" id="row-${item.id}">
+              <div class="req-head">
+                <span class="order-code">${item.order_id}</span>
+                <span class="status-badge ${st}">${item.status}</span>
+              </div>
+              <div class="row"><span>Klien</span><span>${item.client_id}</span></div>
+              <div class="row"><span>Durasi</span><span>${item.months} Bulan</span></div>
+              <div class="row"><span>Nominal</span><span class="nominal">${formatRupiah(item.amount)}</span></div>
+              <div class="row"><span>Tujuan</span><span>${formatMetode(item.payment_method)}</span></div>
+              ${aksiHtml}
             </div>
-            <div class="row"><span>Klien</span><span>${item.client_id}</span></div>
-            <div class="row"><span>Durasi</span><span>${item.months} Bulan</span></div>
-            <div class="row"><span>Nominal</span><span class="nominal">${formatRupiah(item.amount)}</span></div>
-            <div class="row"><span>Tujuan</span><span>${formatMetode(item.payment_method)}</span></div>
-            <button type="button" class="btn-approve" id="btn-${item.id}" onclick="approveRequest('${item.id}', '${item.client_id}', ${item.months}, '${item.order_id}')">
-              Approve & Perpanjang
-            </button>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       } catch (err) {
         container.innerHTML = `<div class="empty">Gagal memuat data: ${err.message}</div>`;
       }
     }
 
     async function approveRequest(rowId, clientId, months, orderId) {
-      const btn = document.getElementById(`btn-${rowId}`);
-      btn.disabled = true;
-      btn.textContent = "Memproses...";
+      const btnApp = document.getElementById(`btn-app-${rowId}`);
+      const btnRej = document.getElementById(`btn-rej-${rowId}`);
+      if (btnApp) { btnApp.disabled = true; btnApp.textContent = "Memproses..."; }
+      if (btnRej) btnRej.disabled = true;
 
       try {
         const hasWebhook = WEBHOOK_URL && !WEBHOOK_URL.includes("MASUKKAN_URL_WEBHOOK");
@@ -389,11 +467,44 @@
         }
 
         showMsg("panelMsg", "ok", `Berhasil di-approve (${orderId}).`);
-        await muatPending();
+        await muatData();
       } catch (err) {
         showMsg("panelMsg", "err", err.message);
-        btn.disabled = false;
-        btn.textContent = "Approve & Perpanjang";
+        if (btnApp) { btnApp.disabled = false; btnApp.textContent = "Approve & Perpanjang"; }
+        if (btnRej) btnRej.disabled = false;
+      }
+    }
+
+    async function rejectRequest(rowId, orderId) {
+      const btnApp = document.getElementById(`btn-app-${rowId}`);
+      const btnRej = document.getElementById(`btn-rej-${rowId}`);
+      if (btnApp) btnApp.disabled = true;
+      if (btnRej) { btnRej.disabled = true; btnRej.textContent = "Menolak..."; }
+
+      try {
+        const updRes = await fetch(`${SUPABASE_URL}/rest/v1/renewal_requests?id=eq.${encodeURIComponent(rowId)}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({
+            status: "rejected"
+          })
+        });
+
+        if (!updRes.ok) {
+          throw new Error("Gagal menolak permintaan");
+        }
+
+        showMsg("panelMsg", "ok", `Permintaan ditolak (${orderId}).`);
+        await muatData();
+      } catch (err) {
+        showMsg("panelMsg", "err", err.message);
+        if (btnApp) btnApp.disabled = false;
+        if (btnRej) { btnRej.disabled = false; btnRej.textContent = "Tolak"; }
       }
     }
   </script>
