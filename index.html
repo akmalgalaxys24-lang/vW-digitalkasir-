@@ -1502,8 +1502,17 @@
     const SUPABASE_URL = "https://hwwwxytadrjhgwmukbes.supabase.co";
     const SUPABASE_KEY = "sb_publishable_Sl5jnrQ9hecAOo6ouNLuCg_zlCJ3AbH";
 
+    const RENEWAL_PACKAGES = [
+      { months: 1, label: "1 bulan Rp. 200.000", priceFormatted: "Rp. 200.000" },
+      { months: 2, label: "2 bulan Rp. 400.000", priceFormatted: "Rp. 400.000" },
+      { months: 5, label: "5 bulan Rp. 1.000.000", priceFormatted: "Rp. 1.000.000" }
+    ];
+
     const params = new URLSearchParams(window.location.search);
     const clientId = (params.get("client") || params.get("klien") || "klien-01").trim();
+
+    let selectedPkgIndex = 0;
+    let currentLicenseData = null;
 
     function parseDateOnly(dateStr) {
       if (!dateStr) return null;
@@ -1521,20 +1530,41 @@
       });
     }
 
+    function buildWaLink(license) {
+      const pkg = RENEWAL_PACKAGES[selectedPkgIndex] || RENEWAL_PACKAGES[0];
+      const waNumber = String(license?.admin_wa || "6281244207788").replace(/\D/g, "");
+      const outletName = license?.client_name || clientId;
+      const waText = encodeURIComponent(
+        `Halo Admin, saya mau perpanjang sekarang untuk outlet: ${outletName} (ID: ${clientId}). Paket: ${pkg.label}.`
+      );
+      return `https://wa.me/${waNumber}?text=${waText}`;
+    }
+
+    function updatePackageUi(license) {
+      const pkg = RENEWAL_PACKAGES[selectedPkgIndex] || RENEWAL_PACKAGES[0];
+      const pkgPriceEl = document.getElementById("vw-pkg-price");
+      const waBtnEl = document.getElementById("vw-renew-wa-btn");
+      if (pkgPriceEl) pkgPriceEl.textContent = pkg.label;
+      if (waBtnEl) waBtnEl.href = buildWaLink(license);
+
+      document.querySelectorAll(".vw-pkg-btn").forEach((btn, idx) => {
+        const active = idx === selectedPkgIndex;
+        btn.style.background = active ? "#16a34a" : "#0d1218";
+        btn.style.color = active ? "#ffffff" : "#cbd5e1";
+        btn.style.borderColor = active ? "#22c55e" : "#334155";
+      });
+    }
+
     function renderLockScreen(license, reasonText) {
+      currentLicenseData = license;
       const existing = document.getElementById("vw-license-lock");
       if (existing) existing.remove();
 
-      const price = Number(license?.monthly_price || 50000).toLocaleString("id-ID");
-      const waNumber = String(license?.admin_wa || "6281244207788").replace(/\D/g, "");
+      const pkg = RENEWAL_PACKAGES[selectedPkgIndex] || RENEWAL_PACKAGES[0];
       const outletName = license?.client_name || clientId;
       const expDateObj = parseDateOnly(license?.expires_at);
-      const expFormatted = expDateObj ? formatDateID(expDateObj) : "-";
-
-      const waText = encodeURIComponent(
-        `Halo Admin, saya mau perpanjang lisensi (+1 bulan) untuk outlet: ${outletName} (ID: ${clientId}). Tarif: Rp ${price}.`
-      );
-      const waUrl = `https://wa.me/${waNumber}?text=${waText}`;
+      const masaAktifFormatted = expDateObj ? formatDateID(expDateObj) : "Tidak aktif / belum diatur";
+      const statusMessage = reasonText || "verifikasi gagal, silahkan perpanjang masa aktif anda";
 
       const overlay = document.createElement("div");
       overlay.id = "vw-license-lock";
@@ -1551,6 +1581,26 @@
         font-family: system-ui, -apple-system, sans-serif;
       `;
 
+      const pkgButtonsHtml = RENEWAL_PACKAGES.map(
+        (item, idx) => `
+          <button type="button" class="vw-pkg-btn" data-pkg-idx="${idx}" style="
+            width: 100%;
+            text-align: left;
+            padding: 9px 12px;
+            border-radius: 9px;
+            border: 1px solid ${idx === selectedPkgIndex ? "#22c55e" : "#334155"};
+            background: ${idx === selectedPkgIndex ? "#16a34a" : "#0d1218"};
+            color: ${idx === selectedPkgIndex ? "#ffffff" : "#cbd5e1"};
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+          ">
+            ${item.label}
+          </button>
+        `
+      ).join("");
+
       overlay.innerHTML = `
         <div style="
           max-width: 420px;
@@ -1566,14 +1616,18 @@
           </div>
           <h2 style="margin: 0 0 8px; font-size: 20px; color: #ffffff;">${outletName}</h2>
           <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #cbd5e1;">
-            ${reasonText || license?.message || "Masa aktif lisensi sudah berakhir."}
+            ${statusMessage}
           </p>
-          <div style="background: #0d1218; border-radius: 10px; padding: 12px; margin-bottom: 18px; font-size: 13px; color: #94a3b8;">
+          <div style="background: #0d1218; border-radius: 10px; padding: 12px; margin-bottom: 14px; font-size: 13px; color: #94a3b8;">
             <div>ID Klien: <strong style="color:#e2e8f0;">${clientId}</strong></div>
-            <div>Jatuh Tempo: <strong style="color:#e2e8f0;">${expFormatted}</strong></div>
-            <div>Perpanjangan (+1 Bulan): <strong style="color:#4ade80;">Rp ${price}</strong></div>
+            <div>Masa Aktif Anda: <strong style="color:#e2e8f0;">${masaAktifFormatted}</strong></div>
+            <div>Pilihan Perpanjangan: <strong id="vw-pkg-price" style="color:#4ade80;">${pkg.label}</strong></div>
           </div>
-          <a href="${waUrl}" target="_blank" rel="noopener" style="
+          <div style="margin-bottom: 16px;">
+            <div style="font-size: 12px; color: #94a3b8; margin-bottom: 4px;">Pilih paket perpanjangan:</div>
+            ${pkgButtonsHtml}
+          </div>
+          <a id="vw-renew-wa-btn" href="${buildWaLink(license)}" target="_blank" rel="noopener" style="
             display: block;
             text-align: center;
             background: #16a34a;
@@ -1584,7 +1638,7 @@
             border-radius: 10px;
             font-size: 14px;
           ">
-            Perpanjang Lisensi (+1 Bulan) via WA
+            perpanjang sekarang
           </a>
           <button id="vw-recheck-license" type="button" style="
             margin-top: 10px;
@@ -1603,6 +1657,14 @@
       `;
 
       document.body.appendChild(overlay);
+
+      overlay.querySelectorAll(".vw-pkg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedPkgIndex = Number(btn.getAttribute("data-pkg-idx") || 0);
+          updatePackageUi(currentLicenseData);
+        });
+      });
+
       document.getElementById("vw-recheck-license")?.addEventListener("click", checkLicense);
     }
 
@@ -1623,7 +1685,7 @@
         });
 
         if (!res.ok) {
-          renderLockScreen(null, `Gagal memverifikasi lisensi (${res.status}). Periksa koneksi internet.`);
+          renderLockScreen(null, "verifikasi gagal, silahkan perpanjang masa aktif anda");
           return;
         }
 
@@ -1631,18 +1693,18 @@
         const license = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
 
         if (!license) {
-          renderLockScreen(null, `Data lisensi untuk ID "${clientId}" tidak ditemukan.`);
+          renderLockScreen(null, "verifikasi gagal, silahkan perpanjang masa aktif anda");
           return;
         }
 
         if (String(license.status).toLowerCase() !== "active") {
-          renderLockScreen(license, `Status lisensi saat ini "${license.status}". Hubungi admin untuk aktivasi.`);
+          renderLockScreen(license, "verifikasi gagal, silahkan perpanjang masa aktif anda");
           return;
         }
 
         const expDate = parseDateOnly(license.expires_at);
         if (!expDate) {
-          renderLockScreen(license, "Format tanggal kedaluwarsa tidak valid.");
+          renderLockScreen(license, "verifikasi gagal, silahkan perpanjang masa aktif anda");
           return;
         }
 
@@ -1653,13 +1715,13 @@
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
         if (today > deadline) {
-          renderLockScreen(license, "Masa aktif lisensi sudah habis. Silakan lakukan perpanjangan (+1 bulan).");
+          renderLockScreen(license, "verifikasi gagal, silahkan perpanjang masa aktif anda");
           return;
         }
 
         unlockScreen();
       } catch (err) {
-        renderLockScreen(null, "Tidak dapat terhubung ke server lisensi. Periksa jaringan internet.");
+        renderLockScreen(null, "verifikasi gagal, silahkan perpanjang masa aktif anda");
       }
     }
 
