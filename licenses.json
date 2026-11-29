@@ -1,20 +1,14 @@
 {
   "klien-01": {
-    "clientName": "vW Digital POS Outlet 01",
-    "status": "active",
-    "expiresAt": "2027-01-28",
-    "graceDays": 3,
-    "vw-admin": "6281244207788",
-    "message": "Lisensi vW Digital POS kamu lagi di-hold nih. Gas chat admin buat aktifin lagi!"
-  }
-}
-{
+    "status": "ACTIVE",
+    "total_months": 12,
+    "expires_at": "2027-11-29",
+    "last_order_id": "INV-20261129-KLIEN-01-3612"
+  },
   "klien-02": {
-    "clientName": "vW Digital POS Outlet 02",
-    "status": "active",
-    "expiresAt": "2027-01-28",
-    "graceDays": 3,
-    "vw-admin": "6281244207788",
-    "message": "Lisensi vW Digital POS kamu lagi di-hold nih. Gas chat admin buat aktifin lagi!"
+    "status": "EXPIRED",
+    "total_months": 0,
+    "expires_at": null,
+    "last_order_id": null
   }
 }
